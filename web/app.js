@@ -62,16 +62,12 @@
 
   // ---------- charts ----------
   const charts = {};
-  function chart(id, config) {
-    if (charts[id]) charts[id].destroy();
-    charts[id] = new Chart($(id), config);
-    return charts[id];
-  }
+  const chart = (id, config) => PP.chart(charts, $(id), config);
   function baseOptions({ yMoney = true, xTitle = 'Age', yTitle, legend = false } = {}) {
     const ink3 = css('--ink-3'), rule = css('--rule');
     const numFont = { family: css('--font-num'), size: 11 };
     return {
-      responsive: true, maintainAspectRatio: false, animation: false,
+      responsive: true, maintainAspectRatio: false, animation: PP.anim,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: legend, position: 'top', align: 'start', labels: { color: ink3, boxWidth: 12, boxHeight: 8, font: { family: css('--font-ui'), size: 12 } } },
@@ -112,7 +108,7 @@
       ['Real yield', pc(L.real20.value, 2), `20y. ${pc(minReal, 1)} in ${minRealMonth ? mon(minRealMonth) : 'the trough'}`, spark(M.map((m) => m.real20), c)],
       ['£100k at 65', gbp(per100), `Level a year. CPI linked ${gbp(per100cpi)}. Jul 2020 ${gbp(y2020)}`, ''],
     ];
-    $('tickers').innerHTML = cells.map(([l, v, s, sp]) => `<div class="cell"><span class="lbl">${l}</span><span class="val">${v}</span><span class="sub">${s}</span>${sp}</div>`).join('');
+    $('tickers').innerHTML = cells.map(([l, v, s]) => `<div class="cell"><span class="lbl">${l}</span><span class="val">${v}</span><span class="sub">${s}</span></div>`).join('');
     $('asof').textContent = `BoE ${new Date(L.gilt10.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · ONS ${mon(L.cpi.date)}`;
     const ref = E.safeMaxByStartYear({ person: { age: 65 }, pensionPot: 100000, tfcPct: 0 }, B, { toAge: 95 });
     const grp = (k) => ref.filter((x) => E.REGIMES[k].test(E.conditions(x.startYear)));
@@ -153,6 +149,7 @@
   async function run() {
     const token = ++runToken;
     save();
+    syncHero();
     const h = E.withDefaults(readHousehold());
     const s = settings();
     const B = basis();
@@ -238,9 +235,9 @@
     const ess = h.essentialSpending;
     const ds = [
       { label: 'upside', data: ys.map((b) => b.income.upside), borderColor: 'transparent', pointRadius: 0, fill: false },
-      { label: 'prudent', data: ys.map((b) => b.income.prudent), borderColor: 'transparent', backgroundColor: rgba(a, 0.14), pointRadius: 0, fill: '-1' },
+      { label: 'prudent', data: ys.map((b) => b.income.prudent), borderColor: 'transparent', backgroundColor: rgba(a, 0.2), pointRadius: 0, fill: '-1' },
       { label: 'good', data: ys.map((b) => b.income.good), borderColor: 'transparent', pointRadius: 0, fill: false },
-      { label: 'cautious', data: ys.map((b) => b.income.cautious), borderColor: 'transparent', backgroundColor: rgba(a, 0.26), pointRadius: 0, fill: '-1' },
+      { label: 'cautious', data: ys.map((b) => b.income.cautious), borderColor: 'transparent', backgroundColor: rgba(a, 0.38), pointRadius: 0, fill: '-1' },
       { label: 'likely', data: ys.map((b) => b.income.likely), borderColor: a, borderWidth: 2, pointRadius: 0, fill: false },
     ];
     if (ess > 0) ds.push({ label: 'essentials', data: ys.map(() => ess), borderColor: css('--ink-3'), borderDash: [5, 4], borderWidth: 1, pointRadius: 0, fill: false });
@@ -253,10 +250,65 @@
     };
     chart('ch-fan', { type: 'line', data: { labels: ys.map((b) => b.age), datasets: ds }, options: o });
     $('fan-h').textContent = `${r.short}: likely ${gbpk(y85.likely)} a year at ${age}, 1 in 10 futures below ${gbpk(y85.prudent)}, 1 in 10 above ${gbpk(y85.upside)}.`;
-    $('fan-key').innerHTML = `<span><i style="background:${rgba(a, 0.14)}"></i>8 in 10 futures</span><span><i style="background:${rgba(a, 0.26)}"></i>middle half</span><span><i style="background:${a};height:2px"></i>likely</span>${ess > 0 ? `<span><i style="border-top:1px dashed ${css('--ink-3')};height:0"></i>essentials ${gbpk(ess)}</span>` : ''}`;
+    $('fan-key').innerHTML = `<span><i style="background:${rgba(a, 0.2)}"></i>8 in 10 futures</span><span><i style="background:${rgba(a, 0.38)}"></i>middle half</span><span><i style="background:${a};height:2px"></i>likely</span>${ess > 0 ? `<span><i style="border-top:1px dashed ${css('--ink-3')};height:0"></i>essentials ${gbpk(ess)}</span>` : ''}`;
+    renderHero(r, age, y85);
     const ann = r.annuities.map((x) => `${gbp(x.purchase)} buys ${E.describeSpec(x.spec)} at ${gbp(x.income)} a year`).join('; ');
     $('fan-sub').textContent = `${ann ? ann + '. ' : ''}${gbp(r.investedAtStart)} stays invested. Income steps down where one partner dies and their State Pension stops.`;
   }
+
+  // ---------- hero: the answer first ----------
+  // Chances are written as tokens like "9 in 10", the page's one signature detail.
+  const odds = (p) => (p >= 0.995 ? 'all but 1 in 200' : p >= 0.95 ? `${Math.round(p * 20)} in 20` : p <= 0.05 ? `${Math.max(0, Math.round(p * 20))} in 20` : `${Math.round(p * 10)} in 10`);
+  const tok = (p, good = true) => `<span class="tok ${(good ? p : 1 - p) >= 0.85 ? 'good' : (good ? p : 1 - p) >= 0.65 ? 'caution' : 'bad'}">${odds(p)}</span>`;
+  function renderHero(r, age, y) {
+    const { h, results } = last;
+    PP.tween($('hero-fig'), Math.round((y.likely ?? 0) / 100) * 100, (v) => gbp(Math.round(v / 100) * 100));
+    $('hero-unit').textContent = `a year at ${age}`;
+    const people = h.partner ? 'for the two of you' : 'for you';
+    $('hero-lede').innerHTML = `The likely household income ${people} with <b>${esc(r.short.toLowerCase())}</b>, after tax and in today's money. In a bad run of markets (1 in 10) it is ${gbp(Math.round(y.prudent / 100) * 100)}; in a good one, ${gbp(Math.round(y.upside / 100) * 100)}.`;
+    const items = [];
+    if (h.essentialSpending > 0) items.push(`${tok(1 - r.pShortfallAfterStatePension)} futures cover your ${gbpk(h.essentialSpending)} essentials every year`);
+    if (!r.allAnnuity && r.investedAtStart > 0) items.push(`${tok(1 - r.pDepleted)} keep money invested to the end`);
+    items.push(`<span class="tok">${gbpk(r.firstYearIncome.likely)}</span> in the first year`);
+    $('hero-odds').innerHTML = items.map((x) => `<span>${x}</span>`).join('');
+    $('hero-strats').innerHTML = results.map((x) => `<button type="button" data-id="${x.id}" aria-pressed="${x.id === state.selected}">${esc(x.short)}</button>`).join('');
+    $('hero-strats').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => selectStrategy(b.dataset.id)));
+  }
+  function syncHero() {
+    for (const [hid, fid] of [['h-age', 'p-age'], ['h-pot', 'pot'], ['h-ess', 'essential']]) if (document.activeElement !== $(hid)) $(hid).value = $(fid).value;
+  }
+  for (const [hid, fid] of [['h-age', 'p-age'], ['h-pot', 'pot'], ['h-ess', 'essential']]) {
+    $(hid).addEventListener('input', () => {
+      const v = parseFloat($(hid).value);
+      if (!isFinite(v) || (hid === 'h-age' && (v < 50 || v > 85))) return;
+      setVal(fid, v);
+      clearTimeout(syncHero.t);
+      syncHero.t = setTimeout(() => { state.persona = 'custom'; renderPickers(); run(); }, 450);
+    });
+  }
+  $('hero-yours').addEventListener('click', () => { $('yours').open = true; });
+
+  // ---------- tools: one at a time ----------
+  const TOOLS = [
+    ['history', 'History', 'Every start year since 1900, and the safe maximum'],
+    ['pots', 'Pot size', 'Same people, pots from £100k to £1m'],
+    ['gilts', 'Gilts', 'Value, ranges and tax on a gilt you buy'],
+    ['park', 'Parking cash', 'Savings, ISA or gilts for 1 to 5 years'],
+    ['relief', 'Tax relief', 'How much more you can pay in'],
+    ['detail', 'Annuities and more', 'Quotes, inflation, life expectancy, method'],
+  ];
+  function openTool(id, scroll) {
+    if (!TOOLS.some(([k]) => k === id)) id = 'history';
+    state.tool = id;
+    document.querySelectorAll('section[data-tool]').forEach((el) => { el.hidden = el.dataset.tool !== id; });
+    document.querySelectorAll('#toolbar button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
+    if (scroll) $('tools').scrollIntoView({ behavior: PP.reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  $('toolbar').innerHTML = TOOLS.map(([k, t, d]) => `<button type="button" role="tab" data-t="${k}" aria-selected="false"><b>${t}</b><span>${d}</span></button>`).join('');
+  $('toolbar').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { openTool(b.dataset.t); save(); }));
+  const TOOL_OF = { 'sec-backtest': 'history', 'sec-safemax': 'history', 'sec-pots': 'pots', 'sec-gilts': 'gilts', 'sec-park': 'park', 'sec-relief': 'relief', 'sec-detail': 'detail' };
+  const toolFromHash = () => { const t = TOOL_OF[location.hash.slice(1)]; if (t) openTool(t); };
+  window.addEventListener('hashchange', toolFromHash);
 
   function selectStrategy(id, scroll) {
     state.selected = id;
@@ -265,6 +317,7 @@
     $('bt-option').value = id;
     renderFan();
     renderBacktest();
+    document.querySelectorAll('#hero-strats button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
     if (scroll) document.querySelector(`#board tr[data-id="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -277,8 +330,8 @@
       else if (t.fee != null) { setVal('fee', (t.fee * 100).toFixed(2)); markCustom(); run(); }
       else if (t.ageDelta) { setVal('p-age', num('p-age') + t.ageDelta); if ($('couple').checked) setVal('q-age', num('q-age') + t.ageDelta); markCustom(); run(); }
       else if (t.strategy) selectStrategy(t.strategy, true);
-      else if (t.deepDive === 'gilts') $('sec-gilts').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else if (t.deepDive) { openTab(t.deepDive); $('sec-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else if (t.deepDive === 'gilts') openTool('gilts', true);
+      else if (t.deepDive) { openTab(t.deepDive); openTool('detail', true); }
     }));
   }
   function markCustom() { state.persona = 'custom'; renderPickers(); }
@@ -710,7 +763,7 @@
   $('g-gilt').addEventListener('change', () => { fillHorizon(); renderGilts(); });
 
   // ---------- toolbar ----------
-  document.querySelectorAll('.links a[data-tab]').forEach((a) => a.addEventListener('click', () => openTab(a.dataset.tab)));
+  document.querySelectorAll('.links a[data-tab]').forEach((a) => a.addEventListener('click', () => { openTab(a.dataset.tab); openTool('detail'); }));
   const navLinks = [...document.querySelectorAll('.links a[href^="#"]')];
   try {
     const io = new IntersectionObserver((entries) => {
@@ -719,7 +772,7 @@
         navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === id && (!a.dataset.tab || a.dataset.tab === state.tab))));
       }
     }, { rootMargin: '-80px 0px -60% 0px' });
-    ['sec-board', 'sec-outcomes', 'sec-backtest', 'sec-pots', 'sec-gilts', 'sec-detail'].forEach((id) => $(id) && io.observe($(id)));
+    ['sec-hero', 'sec-board', 'sec-backtest', 'sec-pots', 'sec-gilts', 'sec-park', 'sec-relief', 'sec-detail'].forEach((id) => $(id) && io.observe($(id)));
   } catch (e) { /* no observer: links still work */ }
 
   // ---------- wiring ----------
@@ -741,5 +794,8 @@
   renderPickers();
   setupGilts(false);
   renderGilts();
+  openTool(state.tool);
+  toolFromHash();
   run();
+  PP.reveal();
 })();

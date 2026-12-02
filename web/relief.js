@@ -29,7 +29,7 @@
     }));
   }
 
-  let chart = null;
+  const charts = {};
   function render() {
     const r = E.reliefPosition({ earnings: R.earn, otherIncome: R.other, sacrifice: R.sac, employer: R.employer, personal: R.personal, childBenefit: R.cb, mpaa: R.mpaa, prior: R.prior, method: R.method });
     const n = r.now, room = Math.max(0, n.aa + r.carry - n.inputs);
@@ -82,12 +82,11 @@
     const good = css('--accent-ink'), bad = css('--bad'), grey = css('--grey'), hi = css('--good');
     const cfg = { type: 'bar', data: { labels: r.slices.map((x) => `${gbpk(x.from)} to ${gbpk(x.to)}`), datasets: [{ label: 'Relief', data: r.slices.map((x) => x.rate),
       backgroundColor: r.slices.map((x) => (!x.inside ? (x.rate < 0.05 ? bad : grey) : x.rate > 0.5 ? hi : good)), borderRadius: 3, borderSkipped: 'start' }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false,
+      options: { responsive: true, maintainAspectRatio: false, animation: PP.anim,
         plugins: { legend: { display: false }, tooltip: { backgroundColor: css('--raised'), titleColor: css('--ink-1'), bodyColor: css('--ink-2'), borderColor: css('--rule-strong'), borderWidth: 1, callbacks: { label: (c) => `Relief ${pc(c.parsed.y)} on this slice${r.slices[c.dataIndex].inside ? '' : ' (over your limit)'}` } } },
         scales: { x: { ticks: { color: css('--ink-3'), maxRotation: 0, autoSkip: true, maxTicksLimit: 8, font: { family: css('--font-num'), size: 10 } }, grid: { display: false } },
           y: { min: 0, max: 0.7, ticks: { color: css('--ink-3'), callback: (v) => pc(v), font: { family: css('--font-num'), size: 11 } }, grid: { color: css('--rule') } } } } };
-    if (chart) chart.destroy();
-    chart = new Chart($('ch-relief'), cfg);
+    PP.chart(charts, $('ch-relief'), cfg);
     $('r-key').innerHTML = `<span><i style="background:${hi}"></i>60%+ (allowance traps)</span><span><i style="background:${good}"></i>within your limits</span><span><i style="background:${grey}"></i>over the limit</span><span>Bars show tax${R.method === 'sacrifice' ? ' and NI' : ''} saved per £1 on each slice.</span>`;
 
     // alternatives

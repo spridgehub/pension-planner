@@ -26,11 +26,11 @@
   const save = () => { try { localStorage.setItem('pension-planner-tech-v1', JSON.stringify({ picks: T.picks })); } catch (e) { /* ignore */ } };
 
   const charts = {};
-  const chart = (id, cfg) => { if (charts[id]) charts[id].destroy(); charts[id] = new Chart($(id), cfg); return charts[id]; };
+  const chart = (id, cfg) => PP.chart(charts, $(id), cfg);
   function opts({ y = (v) => v, tip, xTicks = 8, zero = false, yMin } = {}) {
     const ink3 = css('--ink-3'), rule = css('--rule'), f = { family: css('--font-num'), size: 11 };
     return {
-      responsive: true, maintainAspectRatio: false, animation: false, normalized: true,
+      responsive: true, maintainAspectRatio: false, animation: PP.anim, normalized: true,
       interaction: { mode: 'index', intersect: false },
       elements: { point: { radius: 0, hitRadius: 6, hoverRadius: 4 }, line: { borderWidth: 2, tension: 0 } },
       plugins: { legend: { display: false }, tooltip: { backgroundColor: css('--raised'), titleColor: css('--ink-1'), bodyColor: css('--ink-2'), borderColor: css('--rule-strong'), borderWidth: 1, padding: 10, cornerRadius: 6, bodyFont: f, callbacks: tip ? { label: tip } : {} } },

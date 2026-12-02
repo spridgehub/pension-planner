@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url).pathname;
 const engine = execFileSync('npx', ['--yes', 'esbuild@0.28.2', 'src/index.js', '--bundle', '--format=iife', '--global-name=RE', '--minify', '--target=es2020'], { cwd: root, maxBuffer: 1 << 26 }).toString();
-const app = readFileSync(root + 'web/app.js', 'utf8');
+const app = readFileSync(root + 'web/motion.js', 'utf8') + '\n' + readFileSync(root + 'web/app.js', 'utf8');
 const marketsJs = readFileSync(root + 'web/markets.js', 'utf8');
 const marketsHtml = readFileSync(root + 'web/markets.html', 'utf8') + readFileSync(root + 'web/tech.html', 'utf8');
 const techJs = readFileSync(root + 'web/tech.js', 'utf8') + '\n' + readFileSync(root + 'web/relief.js', 'utf8') + '\n' + readFileSync(root + 'web/parking.js', 'utf8');

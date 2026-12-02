@@ -17,7 +17,7 @@
   const save = () => { try { localStorage.setItem('pension-planner-park-v1', JSON.stringify(K)); } catch (e) { /* ignore */ } };
   $('pk-amount').value = K.amount; $('pk-rate').value = K.rate;
   $('pk-infl').innerHTML = Object.keys(INFL).map((k) => `<button type="button" data-v="${k}">${INFL_LABEL[k]}</button>`).join('');
-  let chart = null;
+  const charts = {};
   const COL = { savings: '--grey', isa: '--s1', gilt: '--accent-ink', linker: '--s3' };
 
   function render() {
@@ -34,9 +34,8 @@
     $('tbl-pk').innerHTML = `<thead><tr><th>Option</th><th>Before tax</th><th>After tax</th><th>After inflation</th><th>${gbp(K.amount)} becomes</th><th>In today's money</th><th>How sure</th></tr></thead><tbody>`
       + rows.map((r) => `<tr class="${r === best ? 'hit' : ''}"><td><span class="name">${esc(r.name)}</span><span class="gloss">${esc(r.detail)}</span></td><td>${pc(r.gross)}</td><td><b>${pc(r.net)}</b></td><td class="${r.real < 0 ? 'down' : 'up'}">${pc(r.real)}</td><td>${gbp(r.end)}</td><td>${gbp(r.endReal)}</td><td style="white-space:normal;text-align:left;font-family:var(--font-ui);font-size:12px;color:var(--ink-3);min-width:150px">${esc(r.certainty)}. ${esc(r.access)}.</td></tr>`).join('') + '</tbody>';
     const ys = Array.from({ length: K.years + 1 }, (_, i) => i);
-    if (chart) chart.destroy();
-    chart = new Chart($('ch-pk'), { type: 'line', data: { labels: ys.map((y) => (y ? `${y} yr` : 'Now')), datasets: rows.map((r) => ({ label: r.name, data: ys.map((y) => K.amount * Math.pow((1 + r.net) / (1 + infl), y)), borderColor: css(COL[r.id]), backgroundColor: css(COL[r.id]), borderWidth: r === best ? 2.6 : 1.8, borderDash: r.id === 'savings' ? [5, 3] : [], pointRadius: 3, tension: 0 })) },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+    PP.chart(charts, $('ch-pk'), { type: 'line', data: { labels: ys.map((y) => (y ? `${y} yr` : 'Now')), datasets: rows.map((r) => ({ label: r.name, data: ys.map((y) => K.amount * Math.pow((1 + r.net) / (1 + infl), y)), borderColor: css(COL[r.id]), backgroundColor: css(COL[r.id]), borderWidth: r === best ? 2.6 : 1.8, borderDash: r.id === 'savings' ? [5, 3] : [], pointRadius: 3, tension: 0 })) },
+      options: { responsive: true, maintainAspectRatio: false, animation: PP.anim, interaction: { mode: 'index', intersect: false },
         plugins: { legend: { display: false }, tooltip: { backgroundColor: css('--raised'), titleColor: css('--ink-1'), bodyColor: css('--ink-2'), borderColor: css('--rule-strong'), borderWidth: 1, callbacks: { label: (c) => `${c.dataset.label}: ${gbp(c.parsed.y)}` } } },
         scales: { x: { ticks: { color: css('--ink-3') }, grid: { display: false } }, y: { ticks: { color: css('--ink-3'), callback: (v) => gbp(v) }, grid: { color: css('--rule') } } } } });
     $('pk-key').innerHTML = rows.map((r) => `<span><i style="background:${r.id === 'savings' ? 'transparent' : css(COL[r.id])};${r.id === 'savings' ? `border-top:2px dashed ${css(COL[r.id])};height:0;vertical-align:3px` : ''}"></i>${esc(r.name)}</span>`).join('');

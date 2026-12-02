@@ -39,16 +39,12 @@
 
   // ---------- charts ----------
   const charts = {};
-  function chart(id, config) {
-    if (charts[id]) charts[id].destroy();
-    charts[id] = new Chart($(id), config);
-    return charts[id];
-  }
+  const chart = (id, config) => PP.chart(charts, $(id), config);
   function opts({ y = (v) => v, log = false, legend = false, tip, xTicks = 8, yMin, yMax, zero = false } = {}) {
     const ink3 = css('--ink-3'), rule = css('--rule');
     const numFont = { family: css('--font-num'), size: 11 };
     return {
-      responsive: true, maintainAspectRatio: false, animation: false, normalized: true,
+      responsive: true, maintainAspectRatio: false, animation: PP.anim, normalized: true,
       interaction: { mode: 'index', intersect: false },
       elements: { point: { radius: 0, hitRadius: 6, hoverRadius: 4 }, line: { borderWidth: 2, tension: 0 } },
       plugins: {
@@ -681,7 +677,11 @@
     if (target && !['equities', 'commodities', 'retirement'].includes(scrollTo)) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', () => show(viewFor(location.hash), location.hash.slice(1)));
+  window.addEventListener('hashchange', () => {
+    const v = viewFor(location.hash), changing = $(VIEWS[v])?.hidden;
+    if (changing) PP.transition(() => show(v, location.hash.slice(1))); else show(v, location.hash.slice(1));
+    setTimeout(() => PP.reveal(), 60);
+  });
 
   $('eqa-shock').addEventListener('input', () => { S.eq.shock = +$('eqa-shock').value / 100; clearTimeout(renderAI.t); renderAI.t = setTimeout(() => { save(); renderAI(); }, 80); });
   $('eqa-shock').value = Math.round(S.eq.shock * 100);
