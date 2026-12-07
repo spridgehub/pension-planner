@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-06T16:07",
+ "asOf": "2026-12-06T22:46",
  "source": "giltcalculator.co.uk/gilts (indicative clean mid prices; not executable)",
  "gilts": [
   {
@@ -8,7 +8,7 @@
    "coupon": 0.04125,
    "maturity": "2027-01-29",
    "price": 99.97,
-   "quotedYield": 0.043
+   "quotedYield": 0.0431
   },
   {
    "ticker": "TS27",
@@ -16,7 +16,7 @@
    "coupon": 0.0375,
    "maturity": "2027-03-07",
    "price": 99.84,
-   "quotedYield": 0.0438
+   "quotedYield": 0.043899999999999995
   },
   {
    "ticker": "TG27",
@@ -24,7 +24,7 @@
    "coupon": 0.0125,
    "maturity": "2027-07-22",
    "price": 98.1,
-   "quotedYield": 0.0436
+   "quotedYield": 0.0438
   },
   {
    "ticker": "TR27",
@@ -64,7 +64,7 @@
    "coupon": 0.01625,
    "maturity": "2028-10-22",
    "price": 94.47,
-   "quotedYield": 0.047400000000000005
+   "quotedYield": 0.0475
   },
   {
    "ticker": "TR28",
@@ -72,7 +72,7 @@
    "coupon": 0.06,
    "maturity": "2028-12-07",
    "price": 102.52,
-   "quotedYield": 0.0467
+   "quotedYield": 0.0466
   },
   {
    "ticker": "TG29",
@@ -80,7 +80,7 @@
    "coupon": 0.005,
    "maturity": "2029-01-31",
    "price": 91.56,
-   "quotedYield": 0.0467
+   "quotedYield": 0.046799999999999994
   },
   {
    "ticker": "T29K",
@@ -104,7 +104,7 @@
    "coupon": 0.00875,
    "maturity": "2029-10-22",
    "price": 89.6,
-   "quotedYield": 0.0479
+   "quotedYield": 0.048
   },
   {
    "ticker": "T30",
@@ -112,7 +112,7 @@
    "coupon": 0.04375,
    "maturity": "2030-03-07",
    "price": 98.42,
-   "quotedYield": 0.049
+   "quotedYield": 0.049100000000000005
   },
   {
    "ticker": "T30K",
@@ -128,7 +128,7 @@
    "coupon": 0.00375,
    "maturity": "2030-10-22",
    "price": 84.71,
-   "quotedYield": 0.047400000000000005
+   "quotedYield": 0.0475
   },
   {
    "ticker": "TR30",
@@ -365,7 +365,7 @@
    "coupon": 0.0425,
    "maturity": "2046-12-07",
    "price": 84.04,
-   "quotedYield": 0.0558
+   "quotedYield": 0.0559
   },
   {
    "ticker": "TG47",
@@ -535,7 +535,7 @@
    "coupon": 0.00125,
    "maturity": "2028-08-10",
    "price": 98.97,
-   "realYield": 0.0074
+   "realYield": 0.0075
   },
   {
    "ticker": "T29",
@@ -607,14 +607,14 @@
    "coupon": 0.00625,
    "maturity": "2040-03-22",
    "price": 80.56,
-   "realYield": 0.0233
+   "realYield": 0.023399999999999997
   },
   {
    "ticker": "T41",
    "name": "Treasury Index-Linked 0.125% 2041",
    "coupon": 0.00125,
    "maturity": "2041-08-10",
-   "price": 72.53,
+   "price": 72.52,
    "realYield": 0.0235
   },
   {
@@ -678,7 +678,7 @@
    "name": "Treasury Index-Linked 0.125% 2051",
    "coupon": 0.00125,
    "maturity": "2051-03-22",
-   "price": 56.84,
+   "price": 56.85,
    "realYield": 0.025099999999999997
   },
   {
@@ -734,7 +734,7 @@
    "name": "Treasury Index-Linked 0.125% 2065",
    "coupon": 0.00125,
    "maturity": "2065-11-22",
-   "price": 46.06,
+   "price": 46.07,
    "realYield": 0.0219
   },
   {
@@ -742,7 +742,7 @@
    "name": "Treasury Index-Linked 0.125% 2068",
    "coupon": 0.00125,
    "maturity": "2068-03-22",
-   "price": 45.3,
+   "price": 45.31,
    "realYield": 0.0212
   },
   {
