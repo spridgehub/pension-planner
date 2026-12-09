@@ -8,7 +8,7 @@
    "coupon": 0.04125,
    "maturity": "2027-01-29",
    "price": 99.96,
-   "quotedYield": 0.043899999999999995
+   "quotedYield": 0.044000000000000004
   },
   {
    "ticker": "TS27",
@@ -24,7 +24,7 @@
    "coupon": 0.0125,
    "maturity": "2027-07-22",
    "price": 98.13,
-   "quotedYield": 0.0434
+   "quotedYield": 0.0436
   },
   {
    "ticker": "TR27",
@@ -40,7 +40,7 @@
    "coupon": 0.00125,
    "maturity": "2028-01-31",
    "price": 95.62,
-   "quotedYield": 0.0408
+   "quotedYield": 0.0409
   },
   {
    "ticker": "TE28",
@@ -64,7 +64,7 @@
    "coupon": 0.01625,
    "maturity": "2028-10-22",
    "price": 94.52,
-   "quotedYield": 0.0472
+   "quotedYield": 0.0473
   },
   {
    "ticker": "TR28",
@@ -80,7 +80,7 @@
    "coupon": 0.005,
    "maturity": "2029-01-31",
    "price": 91.65,
-   "quotedYield": 0.0463
+   "quotedYield": 0.0464
   },
   {
    "ticker": "T29K",
@@ -120,7 +120,7 @@
    "coupon": 0.04625,
    "maturity": "2030-05-22",
    "price": 99.4,
-   "quotedYield": 0.0481
+   "quotedYield": 0.0482
   },
   {
    "ticker": "TG30",
@@ -167,7 +167,7 @@
    "coupon": 0.01,
    "maturity": "2032-01-31",
    "price": 82.68,
-   "quotedYield": 0.0484
+   "quotedYield": 0.048499999999999995
   },
   {
    "ticker": "T32H",
@@ -207,7 +207,7 @@
    "coupon": 0.00875,
    "maturity": "2033-07-31",
    "price": 77.29,
-   "quotedYield": 0.0492
+   "quotedYield": 0.0493
   },
   {
    "name": "Treasury 4.250% 2034",
@@ -269,7 +269,7 @@
    "coupon": 0.0375,
    "maturity": "2038-01-29",
    "price": 87.58,
-   "quotedYield": 0.052300000000000006
+   "quotedYield": 0.0524
   },
   {
    "ticker": "TR38",
@@ -332,7 +332,7 @@
    "name": "Treasury 4.75% 2043",
    "coupon": 0.0475,
    "maturity": "2043-10-22",
-   "price": 91.84,
+   "price": 91.85,
    "quotedYield": 0.055
   },
   {
@@ -420,7 +420,7 @@
    "name": "Treasury 1.5% 2053",
    "coupon": 0.015,
    "maturity": "2053-07-31",
-   "price": 43.26,
+   "price": 43.25,
    "quotedYield": 0.0564
   },
   {
@@ -527,7 +527,7 @@
    "coupon": 0.0125,
    "maturity": "2027-11-22",
    "price": 100.98,
-   "realYield": 0.0022
+   "realYield": 0.0021
   },
   {
    "ticker": "T28",
@@ -551,7 +551,7 @@
    "coupon": 0.00125,
    "maturity": "2031-08-10",
    "price": 94.54,
-   "realYield": 0.013300000000000001
+   "realYield": 0.0134
   },
   {
    "ticker": "T32",
@@ -622,7 +622,7 @@
    "name": "Treasury Index-Linked 0.625% 2042",
    "coupon": 0.00625,
    "maturity": "2042-11-22",
-   "price": 77.08,
+   "price": 77.09,
    "realYield": 0.0236
   },
   {
@@ -694,7 +694,7 @@
    "name": "Treasury Index-Linked 1.25% 2054",
    "coupon": 0.0125,
    "maturity": "2054-11-22",
-   "price": 76.36,
+   "price": 76.35,
    "realYield": 0.0242
   },
   {
@@ -734,7 +734,7 @@
    "name": "Treasury Index-Linked 0.125% 2065",
    "coupon": 0.00125,
    "maturity": "2065-11-22",
-   "price": 46.71,
+   "price": 46.72,
    "realYield": 0.0215
   },
   {
