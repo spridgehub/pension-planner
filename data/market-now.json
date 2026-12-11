@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-11T09:20:09.366Z",
+ "fetched": "2026-12-11T11:20:12.864Z",
  "sources": {
   "boe": "Bank of England Statistical Interactive Database (IUDBEDR, IUDMNZC, IUDLNZC, IUDLRZC, IUDLIZC, IUDSRZC, IUDSIZC)",
   "ons": "ONS CPI annual rate 00: all items (D7G7)"
@@ -7,31 +7,31 @@
  "latest": {
   "bankRate": {
    "value": 0.04,
-   "date": "2026-12-09"
+   "date": "2026-12-10"
   },
   "gilt10": {
-   "value": 0.05106,
-   "date": "2026-12-08"
+   "value": 0.051156,
+   "date": "2026-12-09"
   },
   "gilt20": {
-   "value": 0.055967,
-   "date": "2026-12-08"
+   "value": 0.056104,
+   "date": "2026-12-09"
   },
   "real20": {
-   "value": 0.024307,
-   "date": "2026-12-08"
+   "value": 0.024349,
+   "date": "2026-12-09"
   },
   "implied20": {
-   "value": 0.031659,
-   "date": "2026-12-08"
+   "value": 0.031755,
+   "date": "2026-12-09"
   },
   "real5": {
-   "value": 0.015168999999999998,
-   "date": "2026-12-08"
+   "value": 0.015035,
+   "date": "2026-12-09"
   },
   "implied5": {
-   "value": 0.032738,
-   "date": "2026-12-08"
+   "value": 0.032841,
+   "date": "2026-12-09"
   },
   "cpi": {
    "value": 0.036000000000000004,
@@ -1087,12 +1087,12 @@
   {
    "month": "2026-12",
    "bankRate": 0.04,
-   "gilt10": 0.05106,
-   "gilt20": 0.055967,
-   "real20": 0.024307,
-   "implied20": 0.031659,
-   "real5": 0.015168999999999998,
-   "implied5": 0.032738,
+   "gilt10": 0.051156,
+   "gilt20": 0.056104,
+   "real20": 0.024349,
+   "implied20": 0.031755,
+   "real5": 0.015035,
+   "implied5": 0.032841,
    "cpi": null
   }
  ]
