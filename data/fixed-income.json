@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-15T18:20:33.537Z",
+  "fetched": "2026-12-15T21:30:44.759Z",
   "researchAsOf": "2026-12-13",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
   "markets": [
@@ -50,33 +50,33 @@
         "dovishRisk": "A sharp equity wealth-effect hit from the AI unwind or softer payrolls could halt tightening after January, triggering a violent bull steepening led by 2Y Treasuries."
       },
       "yields": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "source": "US Treasury Daily Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 4.72,
-          "y5": 4.7,
-          "y10": 4.86,
+          "y2": 4.67,
+          "y5": 4.66,
+          "y10": 4.84,
           "y30": 5.24
         },
         "d1w": {
-          "y2": -7,
-          "y5": -14,
-          "y10": -15,
-          "y30": -13
+          "y2": -16,
+          "y5": -19,
+          "y10": -17,
+          "y30": -14
         },
         "d1m": {
-          "y2": -14,
-          "y5": -25,
-          "y10": -24,
-          "y30": -19
+          "y2": -21,
+          "y5": -32,
+          "y10": -31,
+          "y30": -23
         },
         "d3m": {
-          "y2": 9,
-          "y5": -8,
-          "y10": -10,
-          "y30": -11
+          "y2": 2,
+          "y5": -14,
+          "y10": -13,
+          "y30": -10
         }
       }
     },
