@@ -534,49 +534,137 @@
 
 
   // ---------- gilt calculator ----------
-  const G = { mode: 'growth', shift: 0, show: 'total', lookback: 10, infl: 'implied', real: false, measure: 'value' };
+  const G = { mode: 'growth', shift: 0, show: 'total', lookback: 10, infl: 'implied', real: false, measure: 'value', series: 'aim', mat: 'all', sortKey: 'maturity', sortDir: 1, closePer: '1m' };
   const G_AMOUNTS = [10000, 25000, 50000, 100000, 250000];
   const G_SHIFTS = [-200, -150, -100, -50, 0, 50, 100, 150, 200];
   const G_DEFAULT = { growth: 'Treasury 0.375% 2030', income: 'Treasury 4.125% 2029' };
   const bpLabel = (bp) => (bp === 0 ? 'No change' : `${bp > 0 ? '+' : ''}${bp}bp`);
   const fmtDate = (s, long) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', long ? { day: 'numeric', month: 'short', year: 'numeric' } : { month: 'short', year: '2-digit' });
   const giltByName = (n) => E.GILTS.find((g) => g.name === n);
-  function giltList() {
+  function giltList(includeName) {
     const today = new Date().toISOString().slice(0, 10);
-    return E.GILTS.filter((g) => g.maturity > today && (G.mode === 'growth' ? g.coupon < E.LOW_COUPON : g.coupon >= E.HIGH_COUPON))
-      .sort((a, b) => a.maturity.localeCompare(b.maturity));
+    return E.GILTS.filter((g) => g.maturity > today && (
+      G.series === 'all' || g.name === includeName || (G.mode === 'growth' ? g.coupon < E.LOW_COUPON : g.coupon >= E.HIGH_COUPON)
+    )).sort((a, b) => a.maturity.localeCompare(b.maturity));
   }
-  function setupGilts(keep) {
-    $('g-bp').addEventListener('input', () => {
-    const v = parseFloat($('g-bp').value);
-    if (!isFinite(v)) return;
-    G.shift = Math.max(-500, Math.min(500, Math.round(v))); $('g-sell').value = '';
-    clearTimeout(G.t); G.t = setTimeout(renderGilts, 250);
-  });
-  // A capital value to sell at on the look-ahead date: work back to the yield move it needs.
-  $('g-sell').addEventListener('input', () => {
-    const v = parseFloat($('g-sell').value), g = giltByName($('g-gilt').value);
-    if (!(v > 0) || !g) return;
-    clearTimeout(G.t); G.t = setTimeout(() => {
-      const h = E.giltHolding(g, Math.max(1000, num('g-amount')), { settle: E.settlementDate(new Date()) });
-      const hz = $('g-horizon').value;
-      if (hz >= g.maturity) return;
-      const clean = v / h.nominal * 100;
-      const y = E.yieldFromClean(g, clean, new Date(hz + 'T12:00:00Z'));
-      if (!isFinite(y)) return;
-      G.shift = Math.max(-500, Math.min(500, Math.round((y - h.yield) * 1e4)));
-      $('g-bp').value = G.shift;
-      renderGilts();
-    }, 300);
-  });
-  document.querySelectorAll('#g-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === G.mode)));
+  function setupGilts(keep, pickName) {
+    document.querySelectorAll('#g-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === G.mode)));
     document.querySelectorAll('.g-growth').forEach((el) => { el.hidden = G.mode !== 'growth'; });
     document.querySelectorAll('.g-income').forEach((el) => { el.hidden = G.mode !== 'income'; });
-    const prev = $('g-gilt').value, list = giltList();
+    const prev = pickName || $('g-gilt').value, list = giltList(pickName || (keep ? prev : null));
     $('g-gilt').innerHTML = list.map((g) => `<option value="${esc(g.name)}">${esc(g.name.replace('Treasury ', ''))} · price ${g.price.toFixed(2)} · yield ${pc(g.quotedYield, 2)}</option>`).join('');
-    $('g-gilt').value = keep && list.some((g) => g.name === prev) ? prev : G_DEFAULT[G.mode];
+    $('g-gilt').value = (pickName || keep) && list.some((g) => g.name === prev) ? prev : G_DEFAULT[G.mode];
     $('g-asof').textContent = new Date(E.GILT_PRICES_AS_OF).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     fillHorizon();
+  }
+  let gSeriesCache = { key: '', rows: [] };
+  function renderGiltSeries(selectedName, settle, amount, taxRate, other) {
+    document.querySelectorAll('#g-series button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === G.series)));
+    document.querySelectorAll('#g-mat button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === G.mat)));
+    const ck = `${settle.toISOString().slice(0, 10)}|${G.mode}|${G.mode === 'growth' ? taxRate : other}|${G.series}|${G.mat}|${G.mode === 'income' ? amount : 100000}`;
+    const rows = gSeriesCache.key === ck ? gSeriesCache.rows : (gSeriesCache = { key: ck, rows: E.giltPricingSeries({ settle, mode: G.mode, taxRate, otherIncome: other, series: G.series, maturity: G.mat, amount: G.mode === 'income' ? amount : 100000 }) }).rows;
+    const isLinker = G.series === 'linkers';
+    const validKeys = isLinker
+      ? ['maturity', 'coupon', 'cleanPrice', 'realYield', 'years']
+      : (G.mode === 'growth'
+        ? ['maturity', 'coupon', 'cleanPrice', 'dirtyPrice', 'grossYield', 'netYield', 'savingsEquiv', 'duration']
+        : ['maturity', 'coupon', 'cleanPrice', 'dirtyPrice', 'grossYield', 'netYield', 'annualCoupon', 'duration']);
+    if (!validKeys.includes(G.sortKey)) { G.sortKey = 'maturity'; G.sortDir = 1; }
+    const sorted = [...rows].sort((a, b) => {
+      const av = a[G.sortKey], bv = b[G.sortKey];
+      const cmp = typeof av === 'string' ? av.localeCompare(bv) : (av - bv);
+      return cmp !== 0 ? cmp * G.sortDir : a.maturity.localeCompare(b.maturity);
+    });
+    const modeDesc = isLinker ? 'index-linked gilts' : (G.series === 'all' ? 'conventional gilts' : (G.mode === 'growth' ? 'low-coupon gilts' : 'high-coupon gilts'));
+    $('g-series-meta').textContent = `${sorted.length} ${modeDesc} · ${isLinker ? 'real yields above RPI' : 'tap any row to inspect below'}`;
+    const th = (key, label) => {
+      const on = G.sortKey === key;
+      return `<th class="sort${on ? ' on' : ''}" data-sort="${key}">${label}${on ? (G.sortDir > 0 ? ' ↑' : ' ↓') : ''}</th>`;
+    };
+    const cols = isLinker
+      ? [th('maturity', 'Gilt'), th('coupon', 'Coupon'), th('cleanPrice', 'Clean'), th('realYield', 'Real yield'), th('years', 'Term')]
+      : (G.mode === 'growth'
+        ? [th('maturity', 'Gilt'), th('coupon', 'Coupon'), th('cleanPrice', 'Clean'), th('dirtyPrice', 'Dirty'), th('grossYield', 'Gross yield'), th('netYield', 'After tax'), th('savingsEquiv', 'Savings equiv.'), th('duration', 'Duration')]
+        : [th('maturity', 'Gilt'), th('coupon', 'Coupon'), th('cleanPrice', 'Clean'), th('dirtyPrice', 'Dirty'), th('grossYield', 'Gross yield'), th('netYield', 'After tax'), th('annualCoupon', 'Annual coupon'), th('duration', 'Duration')]);
+    const body = !sorted.length
+      ? `<tr><td colspan="${cols.length}" style="text-align:center;color:var(--ink-3);padding:16px">No gilts in this maturity range.</td></tr>`
+      : sorted.map((r) => {
+        if (isLinker) {
+          const ry = `${r.realYield >= 0 ? '+' : ''}${pc(r.realYield, 2)}`;
+          return `<tr><td><span class="name">${esc(r.shortName)}</span><span class="gloss">${fmtDate(r.maturity, true)}</span></td><td>${pc(r.coupon, 3)}</td><td class="g-px">${r.cleanPrice.toFixed(2)}</td><td class="g-eq">${ry}<span class="gloss">above RPI</span></td><td>${r.years.toFixed(1)}y</td></tr>`;
+        }
+        const sel = r.name === selectedName;
+        const parStr = `${r.pullToPar >= 0 ? '+' : '−'}${Math.abs(r.pullToPar).toFixed(2)} to 100`;
+        const parCls = r.pullToPar > 0.5 ? 'g-up' : (r.pullToPar < -0.5 ? 'g-dn' : '');
+        const col7 = G.mode === 'growth'
+          ? `<td class="g-eq">${pc(r.savingsEquiv, 2)}<span class="gloss">${taxRate > 0 ? `at ${pc(taxRate, 0)} tax` : 'at 0% tax'}</span></td>`
+          : `<td><b>${gbp(r.annualCoupon)}</b><span class="gloss">on ${gbpk(amount)}</span></td>`;
+        return `<tr class="pick" data-gilt="${esc(r.name)}" aria-selected="${sel}"><td><span class="name">${esc(r.shortName)}</span><span class="gloss">${fmtDate(r.maturity, true)} · ${r.years.toFixed(1)}y</span></td><td>${pc(r.coupon, 3)}</td><td class="g-px">${r.cleanPrice.toFixed(2)}<span class="gloss ${parCls}">${parStr}</span></td><td>${r.dirtyPrice.toFixed(2)}<span class="gloss">+${r.accrued.toFixed(2)} acc.</span></td><td>${pc(r.grossYield, 2)}</td><td>${pc(r.netYield, 2)}${G.mode === 'growth' ? `<span class="gloss">${pc(r.taxFreeShare, 0)} CGT-free</span>` : ''}</td>${col7}<td>${r.duration.toFixed(1)}y</td></tr>`;
+      }).join('');
+    $('tbl-gseries').innerHTML = `<thead><tr>${cols.join('')}</tr></thead><tbody>${body}</tbody>`;
+    $('tbl-gseries').querySelectorAll('th.sort').forEach((el) => el.addEventListener('click', () => {
+      const k = el.dataset.sort;
+      if (G.sortKey === k) G.sortDir = -G.sortDir;
+      else { G.sortKey = k; G.sortDir = ['maturity', 'cleanPrice', 'dirtyPrice', 'duration', 'years'].includes(k) ? 1 : -1; }
+      renderGiltSeries(selectedName, settle, amount, taxRate, other);
+    }));
+    $('tbl-gseries').querySelectorAll('tr.pick[data-gilt]').forEach((tr) => tr.addEventListener('click', () => {
+      const name = tr.dataset.gilt;
+      G.shift = 0; $('g-bp').value = ''; $('g-sell').value = '';
+      if (![...$('g-gilt').options].some((o) => o.value === name)) setupGilts(true, name);
+      else { $('g-gilt').value = name; fillHorizon(); }
+      renderGilts();
+    }));
+  }
+  function renderGiltClosing(g) {
+    document.querySelectorAll('#g-close-per button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === G.closePer)));
+    const hist = E.giltClosingHistory(g, { period: G.closePer });
+    const rows = hist.rows;
+    const short = g.name.replace(/^Treasury\s+/i, '');
+    $('g-close-lbl').innerHTML = `Closing prices<span>${esc(short)} · clean price per £100</span>`;
+    if (!rows.length) {
+      $('g-close-meta').textContent = 'No closing history available yet.';
+      $('tbl-gclose').innerHTML = '';
+      return;
+    }
+    const { latest, high, low, periodChange, periodChangePct, periodYieldBp, observedCount, curveCount } = hist;
+    const sgn = (x) => (x > 0.0005 ? '+' : (x < -0.0005 ? '−' : ''));
+    const bpSgn = (x) => (Math.round(x) > 0 ? '+' : (Math.round(x) < 0 ? '−' : ''));
+    $('g-close-meta').textContent = `Last ${latest.price.toFixed(2)} (${fmtDate(latest.date, true)}) · ${sgn(periodChange)}${Math.abs(periodChange).toFixed(2)} (${sgn(periodChangePct)}${Math.abs(periodChangePct * 100).toFixed(2)}%, ${bpSgn(periodYieldBp)}${Math.abs(Math.round(periodYieldBp))}bp) · High ${high.price.toFixed(2)} · Low ${low.price.toFixed(2)}`;
+    const a = css('--accent-ink'), grey = css('--grey');
+    const firstObsIdx = rows.findIndex((r) => r.source === 'observed');
+    const obsData = rows.map((r) => (r.source === 'observed' ? r.price : null));
+    const curveData = rows.map((r, i) => (r.source === 'curve' || (curveCount > 0 && i === firstObsIdx) ? r.price : null));
+    const labels = rows.map((r) => new Date(r.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+    const ptR = rows.length <= 25 ? 2.5 : 0;
+    const ds = [];
+    if (curveCount > 0) ds.push({ label: 'BoE curve-implied', data: curveData, borderColor: grey, borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false, spanGaps: false });
+    if (observedCount > 0) ds.push({ label: 'Observed close', data: obsData, borderColor: a, backgroundColor: rgba(a, 0.14), borderWidth: 2, pointRadius: ptR, pointHoverRadius: 4, fill: curveCount === 0, spanGaps: false });
+    const oc = baseOptions({ xTitle: '', yTitle: 'Clean close', yMoney: false, legend: false });
+    oc.scales.y.beginAtZero = false;
+    oc.scales.y.ticks.callback = (v) => Number(v).toFixed(2);
+    oc.plugins.tooltip.filter = (t) => !(t.datasetIndex === 0 && curveCount > 0 && t.dataIndex === firstObsIdx);
+    oc.plugins.tooltip.callbacks = {
+      title: (it) => fmtDate(rows[it[0].dataIndex].date, true),
+      label: (c) => {
+        const r = rows[c.dataIndex];
+        const ch = Math.abs(r.change) < 0.005 ? '0.00' : `${r.change > 0 ? '+' : '−'}${Math.abs(r.change).toFixed(2)}`;
+        return `${r.source === 'observed' ? 'Observed' : 'BoE curve'}: ${r.price.toFixed(2)} (${ch}) · yield ${pc(r.yield, 2)}`;
+      },
+    };
+    chart('ch-gclose', { type: 'line', data: { labels, datasets: ds }, options: oc });
+    $('g-close-key').innerHTML = (observedCount > 0 ? `<span><i style="background:${a};height:2px"></i>observed close (${observedCount})</span>` : '')
+      + (curveCount > 0 ? `<span><i style="background:transparent;border-top:2px dashed ${grey};height:0;vertical-align:3px"></i>BoE curve-implied (${curveCount})</span>` : '');
+    const rev = [...rows].reverse();
+    $('tbl-gclose').innerHTML = `<thead><tr><th>Date</th><th>Clean close</th><th>Day chg</th><th>Yield</th><th>Yield chg</th><th>Source</th></tr></thead><tbody>${rev.map((r, i) => {
+      const chCls = r.change > 0.005 ? 'g-up' : (r.change < -0.005 ? 'g-dn' : '');
+      const chTxt = Math.abs(r.change) < 0.005 ? '0.00' : `${r.change > 0 ? '+' : '−'}${Math.abs(r.change).toFixed(2)}`;
+      const bp = Math.round(r.yieldChangeBp);
+      const bpTxt = bp === 0 ? '0bp' : `${bp > 0 ? '+' : '−'}${Math.abs(bp)}bp`;
+      const bpCls = bp > 0 ? 'g-dn' : (bp < 0 ? 'g-up' : '');
+      const src = r.source === 'observed' ? '<span class="g-src obs">Observed</span>' : '<span class="g-src">BoE curve</span>';
+      return `<tr class="${i === 0 ? 'hit' : ''}"><td>${fmtDate(r.date, true)}</td><td class="g-px">${r.price.toFixed(2)}</td><td class="${chCls}">${chTxt}</td><td>${pc(r.yield, 2)}</td><td class="${bpCls}">${bpTxt}</td><td>${src}</td></tr>`;
+    }).join('')}</tbody>`;
   }
   function fillHorizon() {
     const g = giltByName($('g-gilt').value), settle = E.settlementDate(new Date());
@@ -604,6 +692,7 @@
     const settle = E.settlementDate(new Date());
     const amount = Math.max(1000, num('g-amount'));
     const taxRate = parseFloat($('g-tax').value), other = num('g-other');
+    renderGiltSeries(g.name, settle, amount, taxRate, other);
     const h = E.giltHolding(g, amount, G.mode === 'growth' ? { settle, taxRate } : { settle, otherIncome: other });
     const horizon = $('g-horizon').value;
     const gain = h.nominal - amount;
@@ -648,6 +737,7 @@
       ];
     }
     $('g-kpis').innerHTML = kpis.map(([l, v, sub]) => `<div class="cell"><span class="lbl">${l}</span><span class="val">${v}</span><span class="sub">${sub}</span></div>`).join('');
+    renderGiltClosing(g);
 
     // value over time: yields unchanged, ranges from typical yield swings, an inflation yardstick
     const a = css('--accent-ink'), amber = css('--amber'), grey = css('--grey');
@@ -756,7 +846,32 @@
     $('g-sched-sum').textContent = `Every payment, date by date (${fl.length} coupons and the redemption)`;
     $('tbl-gsched').innerHTML = `<thead><tr><th>Date</th><th>Tax year</th><th>Interest</th><th>Tax</th><th>After tax</th><th>Capital back</th><th>Received so far</th></tr></thead><tbody>${fl.map((f) => { cum += f.net + f.redemption; return `<tr><td>${fmtDate(f.date, true)}</td><td>${f.taxYear}</td><td>${gbp(f.gross)}</td><td>${gbp(f.tax)}</td><td>${gbp(f.net)}</td><td>${f.redemption ? gbp(f.redemption) : ''}</td><td>${gbp(cum)}</td></tr>`; }).join('')}</tbody>`;
   }
-  document.querySelectorAll('#g-mode button').forEach((b) => b.addEventListener('click', () => { G.mode = b.dataset.mode; G.shift = 0; if (G.mode === 'income') setVal('g-amount', 100000); setupGilts(false); renderGilts(); }));
+  $('g-bp').addEventListener('input', () => {
+    const v = parseFloat($('g-bp').value);
+    if (!isFinite(v)) return;
+    G.shift = Math.max(-500, Math.min(500, Math.round(v))); $('g-sell').value = '';
+    clearTimeout(G.t); G.t = setTimeout(renderGilts, 250);
+  });
+  // A capital value to sell at on the look-ahead date: work back to the yield move it needs.
+  $('g-sell').addEventListener('input', () => {
+    const v = parseFloat($('g-sell').value), g = giltByName($('g-gilt').value);
+    if (!(v > 0) || !g) return;
+    clearTimeout(G.t); G.t = setTimeout(() => {
+      const h = E.giltHolding(g, Math.max(1000, num('g-amount')), { settle: E.settlementDate(new Date()) });
+      const hz = $('g-horizon').value;
+      if (hz >= g.maturity) return;
+      const clean = v / h.nominal * 100;
+      const y = E.yieldFromClean(g, clean, new Date(hz + 'T12:00:00Z'));
+      if (!isFinite(y)) return;
+      G.shift = Math.max(-500, Math.min(500, Math.round((y - h.yield) * 1e4)));
+      $('g-bp').value = G.shift;
+      renderGilts();
+    }, 300);
+  });
+  document.querySelectorAll('#g-mode button').forEach((b) => b.addEventListener('click', () => { G.mode = b.dataset.mode; G.shift = 0; if (G.series === 'linkers') G.series = 'aim'; if (G.mode === 'income') setVal('g-amount', 100000); setupGilts(false); renderGilts(); }));
+  document.querySelectorAll('#g-series button').forEach((b) => b.addEventListener('click', () => { G.series = b.dataset.v; setupGilts(true); renderGilts(); }));
+  document.querySelectorAll('#g-mat button').forEach((b) => b.addEventListener('click', () => { G.mat = b.dataset.v; renderGilts(); }));
+  document.querySelectorAll('#g-close-per button').forEach((b) => b.addEventListener('click', () => { G.closePer = b.dataset.v; renderGilts(); }));
   ['g-amount', 'g-other'].forEach((id) => $(id).addEventListener('input', () => { clearTimeout(G.t); G.t = setTimeout(renderGilts, 250); }));
   $('g-tax').addEventListener('change', renderGilts);
   $('g-horizon').addEventListener('change', renderGilts);

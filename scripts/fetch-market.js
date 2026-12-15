@@ -22,9 +22,26 @@ async function boe() {
     return r;
   });
   const latest = {};
+  const changes = {};
   for (const k of Object.values(SERIES)) {
-    const r = [...rows].reverse().find((x) => x[k] != null);
+    const valid = rows.filter((x) => x[k] != null);
+    const r = valid[valid.length - 1];
     latest[k] = { value: r[k], date: r.date };
+    const n = valid.length;
+    const at = (back) => (n > back ? valid[n - 1 - back][k] : null);
+    const recent = valid.slice(-253).map((x) => x[k]);
+    const diffs = [];
+    for (let i = 1; i < recent.length; i++) diffs.push(recent[i] - recent[i - 1]);
+    const mean = diffs.length ? diffs.reduce((s, x) => s + x, 0) / diffs.length : 0;
+    const vol1d = diffs.length > 10 ? Math.sqrt(diffs.reduce((s, x) => s + (x - mean) ** 2, 0) / (diffs.length - 1)) : null;
+    changes[k] = {
+      asOf: r.date,
+      now: r[k],
+      d1w: at(5) != null ? +(r[k] - at(5)).toFixed(6) : null,
+      d1m: at(21) != null ? +(r[k] - at(21)).toFixed(6) : null,
+      d3m: at(63) != null ? +(r[k] - at(63)).toFixed(6) : null,
+      vol1d: vol1d != null ? +vol1d.toPrecision(4) : null,
+    };
   }
   // Month-end samples for sparklines.
   const monthly = [];
@@ -34,7 +51,7 @@ async function boe() {
     if (monthly.length && monthly[monthly.length - 1].month === m) monthly[monthly.length - 1] = { month: m, ...pick(r) };
     else monthly.push({ month: m, ...pick(r) });
   }
-  return { latest, monthly };
+  return { latest, changes, monthly };
 }
 const pick = (r) => ({ bankRate: r.bankRate, gilt10: r.gilt10, gilt20: r.gilt20, real20: r.real20, implied20: r.implied20, real5: r.real5, implied5: r.implied5 });
 
@@ -80,6 +97,7 @@ const out = {
     ons: 'ONS CPI annual rate 00: all items (D7G7)',
   },
   latest: { ...b.latest, cpi: { value: c.latest.cpi, date: c.latest.month } },
+  changes: b.changes,
   monthly: b.monthly.map((m) => ({ ...m, cpi: c.months.find((x) => x.month === m.month)?.cpi ?? null })),
 };
 writeFileSync(new URL('../data/market-now.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');

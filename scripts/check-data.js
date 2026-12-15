@@ -1,7 +1,8 @@
-// Sanity checks run before anything is published (scripts/daily.sh, scripts/research.sh).
+// Sanity checks run before anything is published (scripts/daily.sh, scripts/research.sh, scripts/brief.sh).
 // Exit 1 with a list of problems if the data looks wrong; warnings print but pass.
 //   node scripts/check-data.js            check everything
 //   node scripts/check-data.js research   check only data/markets-research.json
+//   node scripts/check-data.js brief      check only data/market-brief.json
 import { readFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
@@ -86,14 +87,52 @@ function checkAssets() {
   for (const x of rot) if (!isFinite(x.r1m) || Math.abs(x.r1m) > (x.symbol === '^VIX' ? 5 : 0.6)) err(`rotation ${x.symbol}: odd 1-month move ${x.r1m}`);
   try { const cs = read('data/commodity-stocks.json'); if (cs.stocks.length < 15) err(`commodity shares: only ${cs.stocks.length}`); if (daysAgo(cs.fetched) > 4) err(`commodity shares fetched ${cs.fetched}`); for (const x of cs.stocks) if (!(x.price > 0) || !isFinite(x.ratioPct)) err(`commodity share ${x.symbol}: bad data`); } catch (e) { err(`commodity-stocks.json: ${e.message}`); }
   let gl;
-  try { gl = read('data/gilts.json'); if (gl.gilts.length < 40) err(`gilts: only ${gl.gilts.length}`); if ((gl.linkers ?? []).length < 15) warn(`index-linked gilts: only ${(gl.linkers ?? []).length}`); if (daysAgo(gl.asOf) > 8) warn(`gilt prices from ${gl.asOf}`); } catch (e) { err(`gilts.json: ${e.message}`); }
+  try { gl = read('data/gilts.json'); if (gl.gilts.length < 40) err(`gilts: only ${gl.gilts.length}`); { const noCode = gl.gilts.filter((g) => !g.ticker).length; if (noCode > gl.gilts.length * 0.2) err(`gilts: ${noCode} of ${gl.gilts.length} have no code (source layout changed? see data/gilt-tickers.json)`); else if (noCode) warn(`gilts without a code: ${noCode}`); } if ((gl.linkers ?? []).length < 15) warn(`index-linked gilts: only ${(gl.linkers ?? []).length}`); if (daysAgo(gl.asOf) > 8) warn(`gilt prices from ${gl.asOf}`); } catch (e) { err(`gilts.json: ${e.message}`); }
   try { const gy = read('data/gilt-yields.json'); if (gy.y10.length < 480) err('gilt-yields: too short'); } catch (e) { err(`gilt-yields.json: ${e.message}`); }
   let m;
   try { m = read('data/market-now.json'); if (daysAgo(m.fetched) > 4) err(`market-now.json fetched ${m.fetched}`); } catch (e) { err(`market-now.json: ${e.message}`); }
+  try {
+    const fi = read('data/fixed-income.json');
+    if (!Array.isArray(fi.markets) || fi.markets.length !== 10) err(`fixed-income: expected 10 G10 markets, got ${fi.markets?.length ?? 0}`);
+    for (const x of fi.markets ?? []) {
+      if (x.policy?.rate == null || !Array.isArray(x.policy?.meetings) || x.policy.meetings.length < 3) err(`fixed-income ${x.id}: incomplete policy/meetings`);
+      const n = x.yields?.now ?? {};
+      if (!between(n.y2, -2, 15) || !between(n.y10, -2, 15)) err(`fixed-income ${x.id}: yields out of range`);
+    }
+  } catch (e) { err(`fixed-income.json: ${e.message}`); }
 }
 
-checkResearch();
-if (process.argv[2] !== 'research') checkAssets();
+function checkBrief() {
+  let b;
+  try { b = read('data/market-brief.json'); } catch (e) { err(`market-brief.json does not parse: ${e.message}`); return; }
+  if (!isDate(b.generatedAt)) err('market-brief.generatedAt must be YYYY-MM-DD');
+  else if (daysAgo(b.generatedAt) > 10) warn(`market-brief is ${Math.round(daysAgo(b.generatedAt))} days old`);
+  if (!['r1w', 'r1m', 'r3m'].includes(b.dominantPeriod)) err(`market-brief.dominantPeriod invalid: ${b.dominantPeriod}`);
+  if (typeof b.dominantReason !== 'string' || b.dominantReason.length < 15) err('market-brief.dominantReason missing');
+  const levels = new Set(['watch', 'elevated', 'high']);
+  const regimes = new Set(['acceleration', 'reversal', 'broadening', 'rotation', 'calm']);
+  for (const p of ['r1w', 'r1m', 'r3m']) {
+    const sec = b.periods?.[p];
+    if (!sec) { err(`market-brief.periods.${p} missing`); continue; }
+    if (typeof sec.headline !== 'string' || sec.headline.length < 20) err(`market-brief.${p}.headline too short`);
+    if (sec.regime && !regimes.has(sec.regime)) err(`market-brief.${p}.regime invalid: ${sec.regime}`);
+    if (!Array.isArray(sec.drivers) || sec.drivers.length < 3) err(`market-brief.${p}.drivers needs at least 3 items`);
+    for (const d of sec.drivers ?? []) {
+      if (!d.id || !d.name || !d.move || !d.why) err(`market-brief.${p}.driver incomplete: ${JSON.stringify(d)}`);
+      if (d.src != null && !/^https?:\/\//.test(d.src)) err(`market-brief.${p}.driver ${d.id} invalid src URL`);
+    }
+    if (!Array.isArray(sec.risks) || sec.risks.length < 2) err(`market-brief.${p}.risks needs at least 2 items`);
+    for (const r of sec.risks ?? []) {
+      if (!r.id || !r.title || !r.signal || !r.dynamicCheck || !r.trap) err(`market-brief.${p}.risk incomplete: ${r.id}`);
+      if (!levels.has(r.level)) err(`market-brief.${p}.risk ${r.id} invalid level: ${r.level}`);
+    }
+  }
+}
+
+const mode = process.argv[2];
+if (mode === 'research') { checkResearch(); }
+else if (mode === 'brief') { checkBrief(); }
+else { checkResearch(); checkBrief(); checkAssets(); }
 for (const w of warnings) console.log('warn:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(errors.length ? `${errors.length} problem(s)` : 'data ok');

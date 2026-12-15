@@ -35,7 +35,7 @@
   const S = { eq: { pick: ['spx', 'ndx', 'ftse', 'nikkei', 'kospi'], from: '2000-01', ccy: 'GBP', real: false, roll: 10, proj: 'spx', centre: 'value', shock: 0.4, mix: { spx: 35, ftse: 20, nikkei: 15, kospi: 10, hsi: 10, gold: 10 } },
     co: { pick: ['gold', 'silver'], from: '2000-09', ccy: 'GBP', real: false, proj: 'gold', centre: 'jpm' } };
   try { const s = JSON.parse(localStorage.getItem('pension-planner-markets-v1') || 'null'); if (s) { Object.assign(S.eq, s.eq || {}); Object.assign(S.co, s.co || {}); } } catch (e) { /* storage unavailable */ }
-  const save = () => { try { localStorage.setItem('pension-planner-markets-v1', JSON.stringify(S)); } catch (e) { /* ignore */ } };
+  const save = () => { try { localStorage.setItem('pension-planner-markets-v1', JSON.stringify(S)); } catch (e) { /* ignore */ } window.BriefView?.render(); };
 
   // ---------- charts ----------
   const charts = {};
@@ -638,10 +638,11 @@
   }
 
   // ================= router =================
-  const VIEWS = { retire: 'view-retire', equities: 'view-equities', commodities: 'view-commodities', market: 'view-market', tech: 'view-tech' };
+  const VIEWS = { retire: 'view-retire', fi: 'view-fi', equities: 'view-equities', commodities: 'view-commodities', market: 'view-market', tech: 'view-tech' };
   const rendered = {};
   function viewFor(hash) {
     const h = (hash || '').replace('#', '');
+    if (h === 'fixed-income' || h.startsWith('fi-')) return 'fi';
     if (h === 'equities' || h.startsWith('eq-')) return 'equities';
     if (h === 'commodities' || h.startsWith('co-')) return 'commodities';
     if (h.startsWith('m-') && A[h.slice(2)]) return 'market';
@@ -654,6 +655,14 @@
     const navView = view === 'market' ? (EQ.includes(mid) ? 'equities' : 'commodities') : view;
     document.querySelectorAll('.views a').forEach((a) => (a.dataset.view === navView ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     document.querySelectorAll('.links a[data-in]').forEach((a) => { a.hidden = a.dataset.in !== navView; });
+    if (view === 'fi') {
+      try { window.FIView?.render(); } catch (err) { console.error(err); }
+      document.title = 'Fixed income · Pension Planner';
+      if (!nav) return;
+      const tgt = scrollTo && scrollTo !== 'fixed-income' && $(scrollTo);
+      if (tgt) tgt.scrollIntoView(); else window.scrollTo(0, 0);
+      return;
+    }
     if (view === 'tech') {
       try { window.TechView.render((scrollTo || '').startsWith('t-') ? scrollTo.slice(2) : null); } catch (err) { console.error(err); }
       document.title = 'Tech stocks · Pension Planner';

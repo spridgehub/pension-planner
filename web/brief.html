@@ -1,0 +1,54 @@
+<!-- Always-visible top Market Brief & Dynamic Portfolio Risks panel. Injected into app.html by scripts/build-web.js. -->
+<section class="wrap brief-wrap" id="sec-brief" aria-labelledby="brief-h">
+  <div class="panel brief">
+    <div class="brief-head">
+      <div class="brief-title">
+        <span class="section-lbl">Market brief<span id="brief-stamp"></span></span>
+        <span class="tok brief-regime" id="brief-regime"></span>
+        <span class="tok caution" id="brief-stale" hidden>News stale · prices live</span>
+      </div>
+      <div class="brief-actions">
+        <div class="seg" id="brief-per" aria-label="Timeframe">
+          <button type="button" data-v="r1w">1w</button>
+          <button type="button" data-v="r1m">1m</button>
+          <button type="button" data-v="r3m">3m</button>
+        </div>
+        <button type="button" class="chip brief-toggle" id="brief-toggle" aria-expanded="true">Compact</button>
+      </div>
+    </div>
+
+    <h2 class="headline brief-h" id="brief-h"></h2>
+
+    <div class="brief-mini" id="brief-mini" hidden></div>
+
+    <div class="brief-body" id="brief-body">
+      <div class="brief-group">
+        <div class="brief-group-hd">
+          <span class="lbl">Top moves</span>
+          <button type="button" class="brief-all-btn" id="brief-all-btn">All moves ›</button>
+        </div>
+        <div class="brief-tiles brief-tiles-moves" id="brief-drivers"></div>
+      </div>
+
+      <div class="brief-group">
+        <div class="brief-group-hd">
+          <span class="lbl">Dynamic portfolio risks</span>
+          <span class="brief-hint">Tap any tile to drill in</span>
+        </div>
+        <div class="brief-tiles brief-tiles-risks" id="brief-risks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="brief-dlg" id="brief-dlg" aria-labelledby="brief-dlg-title">
+  <div class="brief-dlg-hd">
+    <div class="brief-dlg-meta" id="brief-dlg-meta"></div>
+    <div class="brief-dlg-nav">
+      <button type="button" class="brief-icon-btn" id="brief-dlg-prev" aria-label="Previous story" title="Previous">‹</button>
+      <button type="button" class="brief-icon-btn" id="brief-dlg-next" aria-label="Next story" title="Next">›</button>
+      <button type="button" class="brief-icon-btn" id="brief-dlg-close" aria-label="Close" title="Close">×</button>
+    </div>
+  </div>
+  <div class="brief-dlg-body" id="brief-dlg-body"></div>
+</dialog>

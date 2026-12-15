@@ -16,7 +16,8 @@ function table(group) {
   if (start < 0 || end < 0) throw new Error(`gilt page layout changed (${group})`);
   const out = [];
   for (const row of html.slice(start, end).split('<tr>').slice(2)) {
-    const name = strip(row.match(/<a [^>]*>([^<]+)<\/a>/)?.[1] ?? '').replace(/^UK /, '');
+    // One name format whatever the page shows: '3.750%' and '3.75%' both become '3.75%'.
+    const name = strip(row.match(/<a [^>]*>([^<]+)<\/a>/)?.[1] ?? '').replace(/^UK /, '').replace(/(\d+(?:\.\d+)?)%/, (m, n) => `${parseFloat(n)}%`);
     const ticker = strip(row.match(/<span class="[^"]*small[^"]*">(.*?)<\/span>/)?.[1] ?? '');
     const tds = [...row.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map((m) => strip(m[1]));
     const [day, mon, yr] = (tds[0] ?? '').split(' ');
@@ -31,6 +32,21 @@ const gilts = table('group-gilt').map(({ y, ...g }) => ({ ...g, quotedYield: y }
 let linkers = [];
 try { linkers = table('group-index-linked').map(({ y, ...g }) => ({ ...g, realYield: y })); } catch (e) { console.error(e.message); }
 if (gilts.length < 40) throw new Error(`only ${gilts.length} gilts parsed`);
+// Codes (TG30 and so on): the page stopped showing them on 12 Dec 2026, so keep a lasting
+// name-to-code list, fill gaps from it and from the previous file, and learn any new ones seen.
+const TICKERS = new URL('../data/gilt-tickers.json', import.meta.url);
+const codes = existsSync(TICKERS) ? JSON.parse(readFileSync(TICKERS)) : { tickers: {} };
+const before = existsSync(OUT) ? JSON.parse(readFileSync(OUT)) : null;
+const prevCode = Object.fromEntries([...(before?.gilts ?? []), ...(before?.linkers ?? [])].filter((g) => g.ticker).map((g) => [g.name, g.ticker]));
+let learned = 0, missing = 0;
+for (const g of [...gilts, ...linkers]) {
+  if (g.ticker) { if (codes.tickers[g.name] !== g.ticker) { codes.tickers[g.name] = g.ticker; learned++; } continue; }
+  g.ticker = codes.tickers[g.name] ?? prevCode[g.name];
+  if (!g.ticker) missing++;
+}
+if (learned) writeFileSync(TICKERS, JSON.stringify({ ...codes, tickers: Object.fromEntries(Object.entries(codes.tickers).sort()) }, null, 1) + '\n');
+if (missing) console.error(`gilts without a code: ${missing} (new issues; they work by name)`);
+
 const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT)) : null;
 writeFileSync(OUT, JSON.stringify({ asOf: asOf.slice(0, 16), source: 'giltcalculator.co.uk/gilts (indicative clean mid prices; not executable)', gilts, linkers }, null, 1) + '\n');
 console.log(`gilts ${gilts.length}, index-linked ${linkers.length}, priced ${asOf.slice(0, 16)}${old ? ` (was ${old.asOf})` : ''}`);

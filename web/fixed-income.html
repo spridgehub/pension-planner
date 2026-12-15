@@ -1,0 +1,82 @@
+<!-- Global G10 Fixed Income view: policy rates, meeting paths + risks, sovereign curves (2s5s/2s10s/2s30s) & steepening/flattening regimes. -->
+<main class="wrap view" id="view-fi" hidden>
+  <section class="panel fi-hero" id="fi-top" aria-labelledby="fi-h">
+    <div class="fi-head">
+      <div class="fi-head-l">
+        <span class="section-lbl">Global G10 fixed income<span id="fi-stamp"></span></span>
+      </div>
+      <div class="seg" id="fi-per" aria-label="Curve move window">
+        <button type="button" data-v="d1w">1w</button>
+        <button type="button" data-v="d1m">1m</button>
+        <button type="button" data-v="d3m">3m</button>
+      </div>
+    </div>
+    <h1 class="headline fi-h" id="fi-h"></h1>
+    <div class="strip fi-kpis" id="fi-kpis"></div>
+  </section>
+
+  <section class="panel" id="fi-rates" aria-labelledby="fi-rates-h">
+    <div class="fi-sec-hd">
+      <div>
+        <span class="section-lbl">Central bank policy rates</span>
+        <h2 class="headline" id="fi-rates-h">Where G10 policy rates sit and what is priced next</h2>
+      </div>
+      <span class="fi-hint">Select a market to inspect its meeting path and yield curve</span>
+    </div>
+    <div class="fi-rate-tiles" id="fi-rate-tiles"></div>
+  </section>
+
+  <section class="panel" id="fi-path" aria-labelledby="fi-path-h">
+    <div class="fi-sec-hd">
+      <div>
+        <span class="section-lbl">Projected rate path &amp; risks<span id="fi-path-cb"></span></span>
+        <h2 class="headline" id="fi-path-h"></h2>
+      </div>
+      <div class="fi-path-badges" id="fi-path-badges"></div>
+    </div>
+    <div class="grid">
+      <div class="s7 gpane">
+        <div class="chart sm"><canvas id="ch-fi-path" aria-label="Market-implied policy rate path across upcoming central bank meetings"></canvas></div>
+        <div class="fi-mtgs" id="fi-mtgs"></div>
+      </div>
+      <div class="s5 gpane">
+        <div class="fi-risk-stack" id="fi-risk-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="fi-curves" aria-labelledby="fi-curves-h">
+    <div class="fi-sec-hd">
+      <div>
+        <span class="section-lbl">Sovereign yield curves &amp; regimes<span id="fi-curve-sub"></span></span>
+        <h2 class="headline" id="fi-curves-h"></h2>
+      </div>
+      <div class="seg" id="fi-curve-mode" aria-label="Curve chart comparison">
+        <button type="button" data-v="shift">Now vs prior</button>
+        <button type="button" data-v="g4">Compare G4</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="s7 gpane">
+        <div class="chart"><canvas id="ch-fi-curve" aria-label="Government bond yield curve across 2, 5, 10 and 30 year maturities"></canvas></div>
+        <p class="subtitle" id="fi-curve-note"></p>
+      </div>
+      <div class="s5 gpane">
+        <div class="fi-spreads" id="fi-spreads"></div>
+        <div class="fi-regime-box" id="fi-regime-box"></div>
+        <div class="fi-radar" id="fi-radar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="fi-table" aria-labelledby="fi-table-h">
+    <div class="fi-sec-hd">
+      <div>
+        <span class="section-lbl">G10 bond matrix</span>
+        <h2 class="headline" id="fi-table-h">Yields, 2s5s / 2s10s / 2s30s slopes and active curve moves</h2>
+      </div>
+      <span class="fi-hint" id="fi-table-note"></span>
+    </div>
+    <div class="tbl"><table id="tbl-fi" class="fi-tbl"></table></div>
+  </section>
+</main>

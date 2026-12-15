@@ -242,6 +242,13 @@ const ROTATION = [
   ['GLD', 'Gold', 'Safe havens'], ['TLT', 'Long US Treasuries', 'Safe havens'], ['SHY', 'Short US Treasuries', 'Safe havens'],
   ['^VIX', 'Fear gauge (VIX)', 'Gauge'],
 ];
+function dailyVol(vals) {
+  const rs = [];
+  for (let i = 1; i < vals.length; i++) if (vals[i] > 0 && vals[i - 1] > 0) rs.push(vals[i] / vals[i - 1] - 1);
+  if (rs.length < 15) return null;
+  const m = rs.reduce((s, x) => s + x, 0) / rs.length;
+  return +Math.sqrt(rs.reduce((s, x) => s + (x - m) ** 2, 0) / (rs.length - 1)).toPrecision(4);
+}
 const yAgo = new Date(); yAgo.setUTCFullYear(yAgo.getUTCFullYear() - 1); yAgo.setUTCDate(yAgo.getUTCDate() - 20);
 const rotation = { fetched: new Date().toISOString(), list: [] };
 for (const [symbol, name, group] of ROTATION) {
@@ -253,12 +260,53 @@ for (const [symbol, name, group] of ROTATION) {
     const ry = c.slice(-253);
     rotation.list.push({ symbol, name, group, last, asOf: dts[n - 1],
       r1w: last / back(5) - 1, r1m: last / back(21) - 1, r3m: last / back(63) - 1, r6m: last / back(126) - 1, r12m: last / ry[0] - 1,
-      ytd: yStart >= 0 ? last / c[yStart] - 1 : null, fromHigh: last / Math.max(...ry) - 1,
+      ytd: yStart >= 0 ? last / c[yStart] - 1 : null, fromHigh: last / Math.max(...ry) - 1, vol1d: dailyVol(ry),
       weekly: ry.filter((_, i) => (ry.length - 1 - i) % 5 === 0).map((v) => +v.toPrecision(5)) });
   } catch (e) {
     console.error(`rotation ${symbol}: ${e.message}`);
     const old = prev?.rotation?.list?.find((x) => x.symbol === symbol);
     if (old) rotation.list.push(old);
+  }
+}
+
+// Cross-asset daily pulse for the top Market Brief: equity indices, commodities and GBP FX
+// (1w, 1m, 3m returns plus trailing 1y daily volatility for z-score move ranking).
+const PULSE = [
+  ['spx', '^GSPC', 'S&P 500', 'Index', 'USD'],
+  ['ndx', '^NDX', 'Nasdaq-100', 'Index', 'USD'],
+  ['ftse', '^FTSE', 'FTSE 100', 'Index', 'GBP'],
+  ['nikkei', '^N225', 'Nikkei 225', 'Index', 'JPY'],
+  ['kospi', '^KS11', 'KOSPI', 'Index', 'KRW'],
+  ['hsi', '^HSI', 'Hang Seng', 'Index', 'HKD'],
+  ['taiex', '^TWII', 'Taiwan TAIEX', 'Index', 'TWD'],
+  ['nifty', '^NSEI', 'Nifty 50', 'Index', 'INR'],
+  ['sox', '^SOX', 'US chip stocks (SOX)', 'Index', 'USD'],
+  ['gold', 'GC=F', 'Gold', 'Commodity', 'USD'],
+  ['silver', 'SI=F', 'Silver', 'Commodity', 'USD'],
+  ['platinum', 'PL=F', 'Platinum', 'Commodity', 'USD'],
+  ['copper', 'HG=F', 'Copper', 'Commodity', 'USD'],
+  ['brent', 'BZ=F', 'Brent crude', 'Commodity', 'USD'],
+  ['gbpusd', 'GBPUSD=X', 'Pound vs dollar', 'FX', 'USD'],
+  ['gbpjpy', 'GBPJPY=X', 'Pound vs yen', 'FX', 'JPY'],
+  ['gbpeur', 'GBPEUR=X', 'Pound vs euro', 'FX', 'EUR'],
+];
+const pulse = { fetched: new Date().toISOString(), list: [] };
+for (const [id, symbol, name, group, ccy] of PULSE) {
+  try {
+    const q = await daily(symbol, yAgo.toISOString().slice(0, 10));
+    const c = q.days.map(([, v]) => v), dts = q.days.map(([d]) => d), n = c.length, last = q.now ?? c[n - 1];
+    const back = (k) => (n > k ? c[n - 1 - k] : null);
+    const ry = c.slice(-253);
+    pulse.list.push({ id, symbol, name, group, ccy, last, asOf: dts[n - 1],
+      r1w: back(5) ? last / back(5) - 1 : null,
+      r1m: back(21) ? last / back(21) - 1 : null,
+      r3m: back(63) ? last / back(63) - 1 : null,
+      fromHigh: last / Math.max(...ry) - 1,
+      vol1d: dailyVol(ry) });
+  } catch (e) {
+    console.error(`pulse ${symbol}: ${e.message}`);
+    const old = prev?.pulse?.list?.find((x) => x.id === id);
+    if (old) pulse.list.push(old);
   }
 }
 
@@ -291,6 +339,7 @@ const out = {
   live,
   stocks,
   rotation,
+  pulse,
   stale,
 };
 writeFileSync(new URL('../data/assets.json', import.meta.url), JSON.stringify(out) + '\n');

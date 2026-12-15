@@ -1,0 +1,303 @@
+{
+  "generatedAt": "2026-12-13",
+  "asOfPrices": "2026-12-11",
+  "dominantPeriod": "r1m",
+  "dominantReason": "The clearest cross-asset stress built over the past month as an AI and semiconductor unwind collided with an oil slide, elevated volatility and a defensive pullback.",
+  "periods": {
+    "r1w": {
+      "headline": "Selling broadened beyond tech into energy, utilities, materials and small caps, while long Treasuries caught a safety bid.",
+      "regime": "broadening",
+      "drivers": [
+        {
+          "id": "XLE",
+          "name": "Energy",
+          "category": "Sector",
+          "move": "-6.5%",
+          "why": "Energy shares tracked Brent crude down below $85 a barrel on ample supply, softer IEA demand forecasts and easing Middle East risk premiums.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "XLU",
+          "name": "Utilities",
+          "category": "Sector",
+          "move": "-5.9%",
+          "why": "Utilities gave back recent defensive gains as broad de-risking and questions around AI data-centre power demand hit the sector.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "NVDA",
+          "name": "Nvidia",
+          "category": "Tech",
+          "move": "-8.1%",
+          "why": "Nvidia slid further amid US congressional scrutiny over restricted AI chip exports to China and its delayed 10-Q filing after internal control issues.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "IWM",
+          "name": "US small companies",
+          "category": "Sector",
+          "move": "-4.6%",
+          "why": "Smaller domestic firms fell alongside cyclicals (materials -5.2%, industrials -4.2%) as investors trimmed risk ahead of year-end central bank meetings.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "TLT",
+          "name": "Long US Treasuries",
+          "category": "Sector",
+          "move": "+1.6%",
+          "why": "Government bonds rallied as equity volatility climbed (VIX up 7.3% to 23.3), restoring some traditional bond-equity cushioning.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        }
+      ],
+      "risks": [
+        {
+          "id": "whipsaw-broadening",
+          "theme": "whipsaw-rotation",
+          "level": "high",
+          "title": "Broadening sell-off reversing 3-month safe spots",
+          "signal": "Defensives that led over 3 months (staples, healthcare, utilities) all fell 3 to 6% this week alongside cyclicals and energy.",
+          "dynamicCheck": "Use staged steps or preset drift bands rather than reacting to one week where both leaders and laggards are being sold together.",
+          "trap": "Whipsaw risk: rotating out of defensives after a 1-week wobble right before a choppy year-end rebound.",
+          "linkHash": "#eq-now",
+          "linkLabel": "Compare 1w vs 3m rotation"
+        },
+        {
+          "id": "vol-sequence-1w",
+          "theme": "vol-sequence",
+          "level": "elevated",
+          "title": "Rising volatility ahead of central bank decisions",
+          "signal": "VIX climbed to 23.3 (+7.3% on the week) with nearly every equity sector negative while only long Treasuries and communications rose.",
+          "dynamicCheck": "Check that 2 to 3 years of planned retirement withdrawals sit in cash or short gilts so you are not forced to sell equities during a volatility spike.",
+          "trap": "Making sweeping all-or-nothing allocation changes in thin December markets when daily swings widen.",
+          "linkHash": "#sec-park",
+          "linkLabel": "Check cash buffer"
+        },
+        {
+          "id": "ai-headline-risk",
+          "theme": "ai-concentration",
+          "level": "high",
+          "title": "Single-stock governance and export risk hitting whole indices",
+          "signal": "Nvidia fell another 8.1% this week on export scrutiny and its delayed filing, dragging chip and software funds down 3 to 4%.",
+          "dynamicCheck": "Review combined exposure across S&P 500, Nasdaq, Taiwan and Korea funds before deciding whether to trim or hold.",
+          "trap": "Treating a US or global tracker as insulated when a single AI supply-chain story moves over a third of the S&P 500.",
+          "linkHash": "#eq-ai",
+          "linkLabel": "Check AI exposure"
+        }
+      ]
+    },
+    "r1m": {
+      "headline": "A sharp AI and chip sell-off combined with falling oil and rising volatility, leaving UK shares and government bonds far steadier than US and Asian tech.",
+      "regime": "acceleration",
+      "drivers": [
+        {
+          "id": "SMH",
+          "name": "Chip stocks",
+          "category": "Sector",
+          "move": "-15.8%",
+          "why": "Semiconductor shares tumbled as Nvidia's filing delay and China export probe collided with wider doubts over AI data-centre returns.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "brent",
+          "name": "Brent crude",
+          "category": "Commodity",
+          "move": "-13.2%",
+          "why": "Crude dropped into the low $80s on abundant supply, softer IEA demand projections and fading geopolitical risk premiums.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "taiex",
+          "name": "Taiwan TAIEX",
+          "category": "Index",
+          "move": "-10.5%",
+          "why": "Taiwan's chip-heavy market took a direct hit from the US semiconductor slump, dragging broader emerging markets down 7.6%.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "^VIX",
+          "name": "Fear gauge (VIX)",
+          "category": "Gauge",
+          "move": "+24.3%",
+          "why": "Option markets priced much wider equity swings as tech weakness spilled into financials (-7.4%), small caps (-7.0%) and gold (-6.7%).",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "gilt10",
+          "name": "UK 10-year gilt yield",
+          "category": "Rates",
+          "move": "-5bp",
+          "why": "UK gilts held firm around 5.12% (20-year at 5.61%) as flight-to-safety demand offset November's Bank of England hike to 4.00%.",
+          "src": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/monetary-policy-summary-and-minutes",
+          "srcLabel": "Bank of England",
+          "date": "2026-12-10"
+        }
+      ],
+      "risks": [
+        {
+          "id": "ai-concentration-1m",
+          "theme": "ai-concentration",
+          "level": "high",
+          "title": "AI unwind exposing hidden cross-market overlap",
+          "signal": "Chip stocks fell 15.8% and US tech 10.5% over 1 month, pulling Taiwan (-10.5%) and US growth (-8.4%) down twice as hard as equal-weight US shares (-4.8%) or FTSE 100 (-0.7%).",
+          "dynamicCheck": "Check how much of your portfolio sits in AI-linked megacaps across US and Asian funds before topping up losers.",
+          "trap": "Averaging aggressively into high-multiple tech while S&P 500 CAPE remains stretched near 35 and governance headlines are still unresolved.",
+          "linkHash": "#eq-ai",
+          "linkLabel": "Check AI exposure"
+        },
+        {
+          "id": "commodities-pullback-1m",
+          "theme": "commodities-inflation",
+          "level": "elevated",
+          "title": "Oil drop easing inflation fears, while gold failed to cushion equities",
+          "signal": "Brent fell 13.2% and gold dropped 6.7% over the month even as equities sold off, showing high real bond yields are weighing on metals.",
+          "dynamicCheck": "Treat gold as a long-term diversifier sized modestly (5 to 10%) rather than expecting it to rise in every equity drawdown.",
+          "trap": "Dumping inflation protection completely just because oil eased, while UK CPI is still 3.6% and Bank Rate sits at 4.00%.",
+          "linkHash": "#commodities",
+          "linkLabel": "Review commodities"
+        },
+        {
+          "id": "rates-annuity-1m",
+          "theme": "rates-gilts",
+          "level": "watch",
+          "title": "High UK gilt yields keeping gilts and annuities competitive",
+          "signal": "With 20-year gilts near 5.61% and Bank Rate at 4.00%, safe sterling income yields remain close to multi-year highs.",
+          "dynamicCheck": "If managing dynamically near retirement, compare guaranteed gilt-ladder or annuity yields against taking extra equity risk in a volatile market.",
+          "trap": "Forgetting that a drop in gilt yields during a flight to safety helps bond prices but quietly lowers future annuity quotes.",
+          "linkHash": "#sec-gilts",
+          "linkLabel": "Inspect UK gilts"
+        },
+        {
+          "id": "vol-breadth-1m",
+          "theme": "vol-sequence",
+          "level": "elevated",
+          "title": "Narrow safe havens as most equity regions fell together",
+          "signal": "VIX rose 24% to 23.3 and almost every equity region (US, Europe, Japan, EM) fell 5 to 10% in a month, leaving FTSE 100 and Treasuries as rare steadying anchors.",
+          "dynamicCheck": "Verify your rebalancing rules and cash runway so volatility triggers disciplined trimming or holding rather than panic selling.",
+          "trap": "Chasing whichever single region held flat last month without checking its long-term role in your mix.",
+          "linkHash": "#eq-mix",
+          "linkLabel": "Stress-test your mix"
+        }
+      ]
+    },
+    "r3m": {
+      "headline": "Over 3 months, an AI and precious-metals repricing wiped 20 to 40% off chips, software and silver while defensives, India, FTSE 100 and UK gilts cushioned UK portfolios.",
+      "regime": "rotation",
+      "drivers": [
+        {
+          "id": "sox",
+          "name": "US chip stocks (SOX)",
+          "category": "Index",
+          "move": "-27.4%",
+          "why": "Semiconductors and enterprise software (Nvidia -39.5%, ServiceNow -46.9%) unwound crowded AI valuations, pulling Korea (-25.9%) and Taiwan (-23.2%) with them.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "category": "Commodity",
+          "move": "-27.3%",
+          "why": "Precious metals corrected steeply from earlier record highs (platinum -24.4%, gold -10.6%) as ~5% government bond yields raised the opportunity cost of holding bullion.",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "nifty",
+          "name": "Nifty 50",
+          "category": "Index",
+          "move": "+14.6%",
+          "why": "Indian equities diverged sharply upward alongside global defensives (healthcare +7.0%, consumer staples +5.8%) and a steady FTSE 100 (+1.7%).",
+          "src": null,
+          "srcLabel": "Market reports",
+          "date": "2026-12-11"
+        },
+        {
+          "id": "gilt20",
+          "name": "UK 20-year gilt yield",
+          "category": "Rates",
+          "move": "-37bp",
+          "why": "Long UK gilt yields eased from autumn highs to 5.61% even after the Bank of England raised Bank Rate by 25bp to 4.00% on 5 November to counter 3.6% CPI.",
+          "src": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/monetary-policy-summary-and-minutes",
+          "srcLabel": "Bank of England",
+          "date": "2026-11-05"
+        },
+        {
+          "id": "gbpusd",
+          "name": "Pound vs dollar",
+          "category": "FX",
+          "move": "-2.8%",
+          "why": "Sterling weakened toward $1.29 over 3 months amid UK growth worries and fiscal concerns, softening US equity losses when measured in pounds.",
+          "src": null,
+          "srcLabel": "BoE / FX data",
+          "date": "2026-12-11"
+        }
+      ],
+      "risks": [
+        {
+          "id": "ai-structural-3m",
+          "theme": "ai-concentration",
+          "level": "high",
+          "title": "Deep tech and Asia chip drawdown testing portfolio balance",
+          "signal": "SOX (-27%), KOSPI (-26%), TAIEX (-23%) and Nasdaq-100 (-13.5%) suffered severe 3-month drops while FTSE 100 (+1.7%) and defensives (+6 to 7%) held up.",
+          "dynamicCheck": "If your equity mix drifted heavily into US or Asian tech over the past few years, use this repricing to verify whether your target regional weights still match your risk tolerance.",
+          "trap": "Equating a 25% pullback with automatic cheapness: check forward earnings risk and starting CAPE before rotating back in.",
+          "linkHash": "#eq-outlook",
+          "linkLabel": "Check valuations & outlook"
+        },
+        {
+          "id": "rates-policy-3m",
+          "theme": "rates-gilts",
+          "level": "elevated",
+          "title": "Bank of England back to hiking while long yields ease",
+          "signal": "Bank Rate rose +25bp to 4.00% in November with UK CPI at 3.6%, yet 20-year gilt yields fell 37bp to 5.61% as growth worries rose.",
+          "dynamicCheck": "Short gilts and cash now earn solid nominal yields, while long gilts still carry meaningful duration swings if inflation surprises upward again.",
+          "trap": "Assuming falling long gilt yields guarantee quick rate cuts when the MPC just resumed hiking on sticky inflation.",
+          "linkHash": "#sec-gilts",
+          "linkLabel": "Inspect UK gilts"
+        },
+        {
+          "id": "fx-cushion-3m",
+          "theme": "fx-sterling",
+          "level": "watch",
+          "title": "Weaker sterling masking part of the overseas drawdown",
+          "signal": "GBP/USD fell 2.8% over 3 months, adding a roughly 3% cushion to unhedged dollar holdings when viewed in pounds.",
+          "dynamicCheck": "Check both pound and local-currency charts before judging how far US or Asian markets have actually fallen.",
+          "trap": "Adding currency hedges *after* sterling has weakened, which risks locking in a poor exchange rate if the pound rebounds.",
+          "linkHash": "#eq-growth",
+          "linkLabel": "Compare GBP vs local"
+        },
+        {
+          "id": "metals-volatility-3m",
+          "theme": "commodities-inflation",
+          "level": "elevated",
+          "title": "Precious metals behaving like high-beta risk assets",
+          "signal": "Silver (-27%), platinum (-24%) and gold (-10.6%) all dropped sharply from highs over 3 months alongside Brent (-19.8%).",
+          "dynamicCheck": "Re-check position sizing in metals and commodity miners; volatility in silver and producers is far higher than in gold alone.",
+          "trap": "Expecting commodity rallies to move in one direction or relying on metals to protect short-term retirement spending.",
+          "linkHash": "#co-crisis",
+          "linkLabel": "See crash history"
+        }
+      ]
+    }
+  }
+}

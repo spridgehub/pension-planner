@@ -7,11 +7,13 @@ const root = new URL('..', import.meta.url).pathname;
 const engine = execFileSync('npx', ['--yes', 'esbuild@0.28.2', 'src/index.js', '--bundle', '--format=iife', '--global-name=RE', '--minify', '--target=es2020'], { cwd: root, maxBuffer: 1 << 26 }).toString();
 const app = readFileSync(root + 'web/motion.js', 'utf8') + '\n' + readFileSync(root + 'web/app.js', 'utf8');
 const marketsJs = readFileSync(root + 'web/markets.js', 'utf8');
-const marketsHtml = readFileSync(root + 'web/markets.html', 'utf8') + readFileSync(root + 'web/tech.html', 'utf8');
-const techJs = readFileSync(root + 'web/tech.js', 'utf8') + '\n' + readFileSync(root + 'web/relief.js', 'utf8') + '\n' + readFileSync(root + 'web/parking.js', 'utf8');
+const marketsHtml = readFileSync(root + 'web/markets.html', 'utf8') + readFileSync(root + 'web/tech.html', 'utf8') + readFileSync(root + 'web/fixed-income.html', 'utf8');
+const briefHtml = readFileSync(root + 'web/brief.html', 'utf8');
+const techJs = readFileSync(root + 'web/brief.js', 'utf8') + '\n' + readFileSync(root + 'web/fixed-income.js', 'utf8') + '\n' + readFileSync(root + 'web/tech.js', 'utf8') + '\n' + readFileSync(root + 'web/relief.js', 'utf8') + '\n' + readFileSync(root + 'web/parking.js', 'utf8');
 const html = readFileSync(root + 'web/app.html', 'utf8')
   .replace('/*ENGINE*/', () => engine.replace(/<\/script/gi, '<\\/script'))
   .replace('/*APP*/', () => app.replace(/<\/script/gi, '<\\/script'))
+  .replace('<!--BRIEF-->', () => briefHtml)
   .replace('<!--MARKETS-->', () => marketsHtml)
   .replace('/*MARKETSJS*/', () => (techJs + '\n' + marketsJs).replace(/<\/script/gi, '<\\/script'));
 mkdirSync(root + 'dist', { recursive: true });

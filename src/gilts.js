@@ -11,6 +11,7 @@
 // suit capital growth, and high-coupon gilts suit income that fits inside those allowances.
 import gilts from '../data/gilts.json' with { type: 'json' };
 import yieldHist from '../data/gilt-yields.json' with { type: 'json' };
+import giltHistory from '../data/gilt-history.json' with { type: 'json' };
 import { TAX_2026 } from './tax.js';
 
 export const GILTS = gilts.gilts.map((g) => ({ ...g, ticker: g.ticker ?? g.name.replace('Treasury ', 'T ') }));
@@ -65,8 +66,20 @@ export function dirtyPrice(g, y, settle) {
 export const cleanPrice = (g, y, settle) => dirtyPrice(g, y, settle) - accrued(g, settle);
 
 export function yieldFromClean(g, clean, settle) {
+  const { previous, next } = couponDates(g, settle);
+  if (!next.length) return 0;
+  const span = next[0] - previous;
+  const f = (next[0] - settle) / span;
+  const c = g.coupon * 100 / 2;
+  const target = clean + c * (settle - previous) / span;
   let lo = -0.05, hi = 0.3;
-  for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (cleanPrice(g, m, settle) > clean) lo = m; else hi = m; }
+  for (let i = 0; i < 55; i++) {
+    const m = (lo + hi) / 2, v = 1 / (1 + m / 2);
+    let p = 0, vf = Math.pow(v, f);
+    for (let j = 0; j < next.length; j++) { p += c * vf; vf *= v; }
+    p += 100 * (vf / v);
+    if (p > target) lo = m; else hi = m;
+  }
   return (lo + hi) / 2;
 }
 
@@ -120,9 +133,14 @@ export function giltHolding(g, amount, { settle = settlementDate(), taxRate = nu
   const years = (d(g.maturity) - settle) / (365.25 * DAY);
   // after-tax yield: IRR of -amount, net coupons, redemption
   const irr = (() => {
+    const pts = flows.map((f) => [f.net + f.redemption, 2 * (d(f.date) - settle) / (365.25 * DAY)]);
     let lo = -0.5, hi = 0.5;
-    const pv = (r) => flows.reduce((a, f) => a + (f.net + f.redemption) / Math.pow(1 + r / 2, 2 * (d(f.date) - settle) / (365.25 * DAY)), 0);
-    for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (pv(m) > amount) lo = m; else hi = m; }
+    for (let i = 0; i < 55; i++) {
+      const m = (lo + hi) / 2, base = 1 + m / 2;
+      let pv = 0;
+      for (let j = 0; j < pts.length; j++) pv += pts[j][0] / Math.pow(base, pts[j][1]);
+      if (pv > amount) lo = m; else hi = m;
+    }
     return (lo + hi) / 2;
   })();
   return {
@@ -255,3 +273,201 @@ export const bandAt = (h, dateIso, { lookbackYears = 10 } = {}) => bandPoint(h, 
 
 // Index-linked gilts (real yields, RPI-linked), for the parking comparison.
 export const LINKERS = gilts.linkers ?? [];
+
+const MATURITY_BUCKETS = {
+  all: () => true,
+  short: (y) => y <= 5,
+  mid: (y) => y > 5 && y <= 10,
+  long: (y) => y > 10 && y <= 20,
+  ultra: (y) => y > 20,
+};
+
+// Full pricing series for the Gilt calculator table: clean & dirty prices, accrued interest,
+// pull to par, gross & after-tax yields, savings-equivalent rate, and duration across all
+// live gilts in the chosen series ('aim', 'all', or 'linkers') and maturity bucket.
+export function giltPricingSeries({
+  settle = settlementDate(),
+  mode = 'growth',
+  taxRate = 0.4,
+  otherIncome = 12548,
+  series = 'aim',
+  maturity = 'all',
+  amount = 100000,
+} = {}) {
+  const s = d(typeof settle === 'string' ? settle : iso(settle));
+  const todayIso = iso(s);
+  const inBucket = MATURITY_BUCKETS[maturity] ?? MATURITY_BUCKETS.all;
+
+  if (series === 'linkers') {
+    return LINKERS
+      .filter((g) => g.maturity > todayIso)
+      .map((g) => {
+        const years = (d(g.maturity) - s) / (365.25 * DAY);
+        return {
+          kind: 'linker',
+          name: g.name,
+          shortName: g.name.replace(/^Treasury Index-Linked\s+/i, 'IL '),
+          ticker: g.ticker ?? g.name.replace(/^Treasury Index-Linked\s+/i, 'IL '),
+          maturity: g.maturity,
+          years,
+          coupon: g.coupon,
+          cleanPrice: g.price,
+          realYield: g.realYield,
+        };
+      })
+      .filter((r) => inBucket(r.years))
+      .sort((a, b) => a.maturity.localeCompare(b.maturity));
+  }
+
+  const list = GILTS.filter((g) => {
+    if (g.maturity <= todayIso) return false;
+    if (series === 'aim') return mode === 'growth' ? g.coupon < LOW_COUPON : g.coupon >= HIGH_COUPON;
+    return true;
+  });
+
+  const baseAmt = Math.max(1000, amount);
+  return list
+    .map((g) => {
+      const h = giltHolding(g, baseAmt, mode === 'growth' ? { settle: s, taxRate } : { settle: s, otherIncome });
+      const pullToPar = 100 - g.price;
+      const gain = h.nominal - baseAmt;
+      const taxFreeShare = Math.max(0, gain) / (Math.max(0, gain) + h.grossIncome || 1);
+      const savingsEquiv = mode === 'growth' && taxRate > 0 ? h.netYield / (1 - taxRate) : h.netYield;
+      return {
+        kind: 'conventional',
+        name: g.name,
+        shortName: g.name.replace(/^Treasury\s+/i, ''),
+        ticker: g.ticker,
+        maturity: g.maturity,
+        years: h.years,
+        coupon: g.coupon,
+        cleanPrice: g.price,
+        accrued: h.accrued,
+        dirtyPrice: h.dirty,
+        pullToPar,
+        grossYield: h.yield,
+        quotedYield: g.quotedYield,
+        netYield: h.netYield,
+        savingsEquiv,
+        taxFreeShare,
+        duration: h.duration,
+        annualCoupon: h.nominal * g.coupon,
+        isLowCoupon: g.coupon < LOW_COUPON,
+        isHighCoupon: g.coupon >= HIGH_COUPON,
+      };
+    })
+    .filter((r) => inBucket(r.years))
+    .sort((a, b) => a.maturity.localeCompare(b.maturity));
+}
+
+// ---------- historical daily closing prices ----------
+export const GILT_HISTORY = giltHistory;
+
+function boeCurveYield(row, tenorYears) {
+  const [, br, y5, y10, y20] = row;
+  const t = Math.max(0, tenorYears);
+  const y0 = br ?? y5;
+  if (t <= 5) return y0 + (y5 - y0) * (t / 5);
+  if (t <= 10) return y5 + (y10 - y5) * ((t - 5) / 5);
+  if (t <= 20) return y10 + (y20 - y10) * ((t - 10) / 10);
+  return y20;
+}
+
+function tradingDay(isoDate) {
+  const dt = new Date(isoDate + 'T12:00:00Z');
+  const dow = dt.getUTCDay();
+  if (dow === 6) dt.setUTCDate(dt.getUTCDate() - 1);
+  else if (dow === 0) dt.setUTCDate(dt.getUTCDate() - 2);
+  return dt.toISOString().slice(0, 10);
+}
+
+// Daily closing clean prices & yields for one conventional gilt:
+// actual observed closes from data/gilt-history.json, backfilled seamlessly before the first
+// observed capture using the Bank of England daily nominal zero-coupon curve anchored to the
+// gilt's observed spread. `period` is 'obs' (observed only), '1m', '3m', or '1y'.
+export function giltClosingHistory(g, { period = '1m' } = {}) {
+  if (!g) return { period, rows: [], observedCount: 0, curveCount: 0 };
+  const mat = d(g.maturity);
+  const obsDates = giltHistory.observedDates ?? [];
+  const obsArr = giltHistory.observed?.[g.name] ?? [];
+  const obsMap = new Map();
+  for (let i = 0; i < obsDates.length; i++) {
+    const entry = obsArr[i];
+    if (entry && Number.isFinite(entry[0])) {
+      const y = Number.isFinite(entry[1]) ? entry[1] : yieldFromClean(g, entry[0], d(obsDates[i]));
+      obsMap.set(obsDates[i], { date: obsDates[i], price: entry[0], yield: y, source: 'observed' });
+    }
+  }
+  const snapDate = tradingDay(GILT_PRICES_AS_OF.slice(0, 10));
+  if (!obsMap.has(snapDate) && Number.isFinite(g.price)) {
+    const y = Number.isFinite(g.quotedYield) ? g.quotedYield : yieldFromClean(g, g.price, d(snapDate));
+    obsMap.set(snapDate, { date: snapDate, price: g.price, yield: y, source: 'observed' });
+  }
+  const observedRows = [...obsMap.values()].sort((a, b) => a.date.localeCompare(b.date));
+
+  let combined = observedRows;
+  if (period !== 'obs' && Array.isArray(giltHistory.boeDaily) && giltHistory.boeDaily.length) {
+    const boe = giltHistory.boeDaily;
+    const anchor = observedRows[0];
+    const anchorDate = anchor ? anchor.date : snapDate;
+    const anchorPrice = anchor ? anchor.price : g.price;
+    const anchorTenor = Math.max(0.1, (mat - d(anchorDate)) / (365.25 * DAY));
+    const anchorYield = yieldFromClean(g, anchorPrice, d(anchorDate));
+    let boeAnchor = boe[boe.length - 1];
+    for (let i = boe.length - 1; i >= 0; i--) {
+      if (boe[i][0] <= anchorDate) { boeAnchor = boe[i]; break; }
+    }
+    const spread = anchorYield - boeCurveYield(boeAnchor, anchorTenor);
+    const earliestObs = observedRows[0]?.date ?? '9999-12-31';
+    const curveRows = [];
+    for (const row of boe) {
+      const dtIso = row[0];
+      if (dtIso >= earliestObs || dtIso >= g.maturity) continue;
+      const dt = d(dtIso);
+      const yrs = (mat - dt) / (365.25 * DAY);
+      if (yrs < 0.08) continue;
+      const y = Math.max(-0.02, boeCurveYield(row, yrs) + spread);
+      const price = Math.round(cleanPrice(g, y, dt) * 100) / 100;
+      if (Number.isFinite(price) && price > 10 && price < 300) {
+        curveRows.push({ date: dtIso, price, yield: y, source: 'curve' });
+      }
+    }
+    combined = [...curveRows, ...observedRows].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  const withDiffs = combined.map((r, i) => {
+    const prev = i > 0 ? combined[i - 1] : null;
+    return {
+      ...r,
+      change: prev ? r.price - prev.price : 0,
+      changePct: prev && prev.price ? (r.price - prev.price) / prev.price : 0,
+      yieldChangeBp: prev ? (r.yield - prev.yield) * 1e4 : 0,
+    };
+  });
+
+  const limits = { obs: withDiffs.length, '1m': 23, '3m': 66, '1y': 255 };
+  const n = limits[period] ?? 23;
+  const rows = period === 'obs' ? withDiffs : withDiffs.slice(-n);
+  const first = rows[0] ?? null;
+  const latest = rows[rows.length - 1] ?? null;
+  let high = latest, low = latest;
+  for (const r of rows) {
+    if (high == null || r.price > high.price) high = r;
+    if (low == null || r.price < low.price) low = r;
+  }
+  const observedCount = rows.filter((r) => r.source === 'observed').length;
+  const curveCount = rows.length - observedCount;
+  return {
+    period,
+    rows,
+    first,
+    latest,
+    periodChange: first && latest ? latest.price - first.price : 0,
+    periodChangePct: first && latest && first.price ? (latest.price - first.price) / first.price : 0,
+    periodYieldBp: first && latest ? (latest.yield - first.yield) * 1e4 : 0,
+    high,
+    low,
+    observedCount,
+    curveCount,
+  };
+}

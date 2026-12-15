@@ -1,0 +1,778 @@
+{
+  "fetched": "2026-12-15T06:20:38.700Z",
+  "researchAsOf": "2026-12-13",
+  "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
+  "markets": [
+    {
+      "id": "us",
+      "country": "United States",
+      "ccy": "USD",
+      "bondName": "US Treasuries",
+      "cb": "Federal Reserve",
+      "cbShort": "Fed",
+      "policy": {
+        "rate": 4.125,
+        "display": "4.00 to 4.25%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-12-09",
+        "cpi": 3.1,
+        "bias": "Hiking",
+        "nextMeeting": "2027-01-27",
+        "priced12mBps": 50,
+        "terminalRate": 4.7,
+        "meetings": [
+          {
+            "date": "2027-01-27",
+            "impliedRate": 4.33,
+            "moveBps": 20,
+            "prob": "~80% chance of +25bp"
+          },
+          {
+            "date": "2027-03-17",
+            "impliedRate": 4.48,
+            "moveBps": 15,
+            "prob": "~60% chance of follow-up +25bp"
+          },
+          {
+            "date": "2027-04-28",
+            "impliedRate": 4.6,
+            "moveBps": 12,
+            "prob": "Near terminal peak"
+          },
+          {
+            "date": "2027-06-16",
+            "impliedRate": 4.65,
+            "moveBps": 5,
+            "prob": "Hold at peak (~4.70%)"
+          }
+        ],
+        "hawkishRisk": "Sticky core services inflation and resilient labour data could force a full 50 to 75bp of further hikes in H1 2027, pushing 2Y yields above 5% and deepening curve inversion.",
+        "dovishRisk": "A sharp equity wealth-effect hit from the AI unwind or softer payrolls could halt tightening after January, triggering a violent bull steepening led by 2Y Treasuries."
+      },
+      "yields": {
+        "asOf": "2026-12-14",
+        "source": "US Treasury Daily Yield Curve",
+        "live": true,
+        "longTenor": 30,
+        "now": {
+          "y2": 4.72,
+          "y5": 4.7,
+          "y10": 4.86,
+          "y30": 5.24
+        },
+        "d1w": {
+          "y2": -7,
+          "y5": -14,
+          "y10": -15,
+          "y30": -13
+        },
+        "d1m": {
+          "y2": -14,
+          "y5": -25,
+          "y10": -24,
+          "y30": -19
+        },
+        "d3m": {
+          "y2": 9,
+          "y5": -8,
+          "y10": -10,
+          "y30": -11
+        }
+      }
+    },
+    {
+      "id": "uk",
+      "country": "United Kingdom",
+      "ccy": "GBP",
+      "bondName": "UK Gilts",
+      "cb": "Bank of England",
+      "cbShort": "BoE",
+      "policy": {
+        "rate": 4,
+        "display": "4.00%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-11-05",
+        "cpi": 3.6,
+        "bias": "Hiking",
+        "nextMeeting": "2026-12-17",
+        "priced12mBps": 70,
+        "terminalRate": 4.7,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "impliedRate": 4.2,
+            "moveBps": 20,
+            "prob": "~78% chance of +25bp to 4.25%"
+          },
+          {
+            "date": "2027-02-04",
+            "impliedRate": 4.4,
+            "moveBps": 20,
+            "prob": "~80% chance of further +25bp"
+          },
+          {
+            "date": "2027-03-18",
+            "impliedRate": 4.55,
+            "moveBps": 15,
+            "prob": "~60% chance of +25bp"
+          },
+          {
+            "date": "2027-05-06",
+            "impliedRate": 4.68,
+            "moveBps": 13,
+            "prob": "Approaching 4.70% peak"
+          }
+        ],
+        "hawkishRisk": "Persistent UK services inflation (CPI at 3.6%) and wage growth keep the MPC hiking into spring 2027 while heavy gilt issuance keeps 10Y to 30Y yields elevated.",
+        "dovishRisk": "With ~70bp of tightening already priced, any surprise deceleration in UK growth or unemployment could spark a sharp front-end gilt rally."
+      },
+      "yields": {
+        "asOf": "2026-12-10",
+        "source": "Bank of England IADB & Tradeweb",
+        "live": true,
+        "longTenor": 30,
+        "now": {
+          "y2": 4.67,
+          "y5": 4.77,
+          "y10": 5.09,
+          "y30": 5.59
+        },
+        "d1w": {
+          "y2": 3,
+          "y5": -13,
+          "y10": -14,
+          "y30": -14
+        },
+        "d1m": {
+          "y2": 14,
+          "y5": -10,
+          "y10": -12,
+          "y30": -9
+        },
+        "d3m": {
+          "y2": 18,
+          "y5": -18,
+          "y10": -29,
+          "y30": -37
+        }
+      }
+    },
+    {
+      "id": "de",
+      "country": "Eurozone (Germany)",
+      "ccy": "EUR",
+      "bondName": "German Bunds",
+      "cb": "European Central Bank",
+      "cbShort": "ECB",
+      "policy": {
+        "rate": 2.5,
+        "display": "2.50%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-09-16",
+        "cpi": 2.8,
+        "bias": "Hiking",
+        "nextMeeting": "2026-12-17",
+        "priced12mBps": 48,
+        "terminalRate": 3,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "impliedRate": 2.75,
+            "moveBps": 25,
+            "prob": "~99% priced for +25bp to 2.75%"
+          },
+          {
+            "date": "2027-02-04",
+            "impliedRate": 2.88,
+            "moveBps": 13,
+            "prob": "~50% chance of another +25bp"
+          },
+          {
+            "date": "2027-03-18",
+            "impliedRate": 2.98,
+            "moveBps": 10,
+            "prob": "Near 3.00% terminal rate"
+          },
+          {
+            "date": "2027-04-29",
+            "impliedRate": 3,
+            "moveBps": 2,
+            "prob": "Hold at 3.00%"
+          }
+        ],
+        "hawkishRisk": "Energy pass-through into core Eurozone prices could push the ECB past 3.00% despite sluggish industrial activity, keeping 2s10s flat.",
+        "dovishRisk": "German and French growth stagnation leaves the ECB vulnerable to pausing right after December's almost fully priced hike."
+      },
+      "yields": {
+        "asOf": "2026-12-11",
+        "source": "ECB Euro Area AAA Yield Curve",
+        "live": true,
+        "longTenor": 30,
+        "now": {
+          "y2": 2.92,
+          "y5": 2.91,
+          "y10": 3.17,
+          "y30": 3.57
+        },
+        "d1w": {
+          "y2": -9,
+          "y5": -12,
+          "y10": -10,
+          "y30": -1
+        },
+        "d1m": {
+          "y2": -15,
+          "y5": -22,
+          "y10": -20,
+          "y30": -5
+        },
+        "d3m": {
+          "y2": -27,
+          "y5": -37,
+          "y10": -38,
+          "y30": -23
+        }
+      }
+    },
+    {
+      "id": "jp",
+      "country": "Japan",
+      "ccy": "JPY",
+      "bondName": "JGBs",
+      "cb": "Bank of Japan",
+      "cbShort": "BoJ",
+      "policy": {
+        "rate": 1.25,
+        "display": "1.25%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-07-31",
+        "cpi": 2.9,
+        "bias": "Hiking",
+        "nextMeeting": "2026-12-18",
+        "priced12mBps": 50,
+        "terminalRate": 1.75,
+        "meetings": [
+          {
+            "date": "2026-12-18",
+            "impliedRate": 1.5,
+            "moveBps": 25,
+            "prob": "~97% priced for +25bp to 1.50%"
+          },
+          {
+            "date": "2027-01-22",
+            "impliedRate": 1.53,
+            "moveBps": 3,
+            "prob": "Likely hold after Dec hike"
+          },
+          {
+            "date": "2027-03-19",
+            "impliedRate": 1.65,
+            "moveBps": 12,
+            "prob": "~50% chance post-Shunto wages"
+          },
+          {
+            "date": "2027-04-30",
+            "impliedRate": 1.75,
+            "moveBps": 10,
+            "prob": "Priced toward 1.75% neutral"
+          }
+        ],
+        "hawkishRisk": "Strong spring wage settlements and yen weakness could force the BoJ above 1.75%, accelerating ultra-long JGB bear steepening and global bond spillovers.",
+        "dovishRisk": "A sharp JPY rally during global risk-off or weak domestic consumption could slow BoJ hikes after December."
+      },
+      "yields": {
+        "asOf": "2026-12-14",
+        "source": "Japan Ministry of Finance JGB Curve",
+        "live": true,
+        "longTenor": 30,
+        "now": {
+          "y2": 1.79,
+          "y5": 2.02,
+          "y10": 2.59,
+          "y30": 3.88
+        },
+        "d1w": {
+          "y2": -7,
+          "y5": -14,
+          "y10": -18,
+          "y30": -14
+        },
+        "d1m": {
+          "y2": -7,
+          "y5": -18,
+          "y10": -25,
+          "y30": -9
+        },
+        "d3m": {
+          "y2": -6,
+          "y5": -23,
+          "y10": -30,
+          "y30": -8
+        }
+      }
+    },
+    {
+      "id": "ca",
+      "country": "Canada",
+      "ccy": "CAD",
+      "bondName": "GoC Bonds",
+      "cb": "Bank of Canada",
+      "cbShort": "BoC",
+      "policy": {
+        "rate": 2.75,
+        "display": "2.75%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-12-09",
+        "cpi": 2.6,
+        "bias": "Hiking",
+        "nextMeeting": "2027-01-27",
+        "priced12mBps": 38,
+        "terminalRate": 3.15,
+        "meetings": [
+          {
+            "date": "2027-01-27",
+            "impliedRate": 2.82,
+            "moveBps": 7,
+            "prob": "~73% chance of hold after back-to-back hikes"
+          },
+          {
+            "date": "2027-03-10",
+            "impliedRate": 2.95,
+            "moveBps": 13,
+            "prob": "~55% chance of +25bp"
+          },
+          {
+            "date": "2027-04-21",
+            "impliedRate": 3.05,
+            "moveBps": 10,
+            "prob": "Gradual drift higher"
+          },
+          {
+            "date": "2027-06-02",
+            "impliedRate": 3.13,
+            "moveBps": 8,
+            "prob": "Terminal near 3.15%"
+          }
+        ],
+        "hawkishRisk": "Resilient Canadian employment and US trade spillover keep core CPI sticky, forcing the BoC to skip a January pause.",
+        "dovishRisk": "Falling oil prices and mortgage-renewal pressure could cool housing quickly, capping rates near 2.75 to 3.00%."
+      },
+      "yields": {
+        "asOf": "2026-12-11",
+        "source": "Bank of Canada Valet",
+        "live": true,
+        "longTenor": 30,
+        "now": {
+          "y2": 3.15,
+          "y5": 3.29,
+          "y10": 3.59,
+          "y30": 4.01
+        },
+        "d1w": {
+          "y2": -23,
+          "y5": -24,
+          "y10": -18,
+          "y30": -12
+        },
+        "d1m": {
+          "y2": -18,
+          "y5": -24,
+          "y10": -19,
+          "y30": -8
+        },
+        "d3m": {
+          "y2": -16,
+          "y5": -34,
+          "y10": -35,
+          "y30": -27
+        }
+      }
+    },
+    {
+      "id": "au",
+      "country": "Australia",
+      "ccy": "AUD",
+      "bondName": "ACGBs",
+      "cb": "Reserve Bank of Australia",
+      "cbShort": "RBA",
+      "policy": {
+        "rate": 4.85,
+        "display": "4.85%",
+        "lastMove": "Hold",
+        "lastDate": "2026-12-08",
+        "cpi": 3,
+        "bias": "Peak / Cuts priced",
+        "nextMeeting": "2027-02-09",
+        "priced12mBps": -45,
+        "terminalRate": 4.4,
+        "meetings": [
+          {
+            "date": "2027-02-09",
+            "impliedRate": 4.85,
+            "moveBps": 0,
+            "prob": "~99% priced for hold at 4.85%"
+          },
+          {
+            "date": "2027-03-30",
+            "impliedRate": 4.78,
+            "moveBps": -7,
+            "prob": "~28% chance of first -25bp cut"
+          },
+          {
+            "date": "2027-05-18",
+            "impliedRate": 4.63,
+            "moveBps": -15,
+            "prob": "~65% chance of easing underway"
+          },
+          {
+            "date": "2027-07-06",
+            "impliedRate": 4.5,
+            "moveBps": -13,
+            "prob": "~45bp of cuts priced through late 2027"
+          }
+        ],
+        "hawkishRisk": "With the cash rate already highest in G10 at 4.85%, sticky housing and services costs could delay cuts past mid-2027, hurting front-end long positions.",
+        "dovishRisk": "China commodity softness and slowing domestic demand could pull RBA rate cuts forward into Q1 2027, driving bull steepening in 2s10s."
+      },
+      "yields": {
+        "asOf": "2026-12-09",
+        "source": "Reserve Bank of Australia F2",
+        "live": true,
+        "longTenor": 30,
+        "now": {
+          "y2": 4.54,
+          "y5": 4.44,
+          "y10": 4.76,
+          "y30": 5.27
+        },
+        "d1w": {
+          "y2": -12,
+          "y5": -15,
+          "y10": -16,
+          "y30": 1
+        },
+        "d1m": {
+          "y2": -20,
+          "y5": -25,
+          "y10": -23,
+          "y30": 2
+        },
+        "d3m": {
+          "y2": -32,
+          "y5": -46,
+          "y10": -48,
+          "y30": 5
+        }
+      }
+    },
+    {
+      "id": "ch",
+      "country": "Switzerland",
+      "ccy": "CHF",
+      "bondName": "Swiss Confed",
+      "cb": "Swiss National Bank",
+      "cbShort": "SNB",
+      "policy": {
+        "rate": 0,
+        "display": "0.00%",
+        "lastMove": "Hold",
+        "lastDate": "2026-12-10",
+        "cpi": 0.8,
+        "bias": "Anchored at zero",
+        "nextMeeting": "2027-03-18",
+        "priced12mBps": 8,
+        "terminalRate": 0.1,
+        "meetings": [
+          {
+            "date": "2027-03-18",
+            "impliedRate": 0,
+            "moveBps": 0,
+            "prob": "~92% priced for hold at 0.00%"
+          },
+          {
+            "date": "2027-06-17",
+            "impliedRate": 0.02,
+            "moveBps": 2,
+            "prob": "Anchored near zero"
+          },
+          {
+            "date": "2027-09-23",
+            "impliedRate": 0.05,
+            "moveBps": 3,
+            "prob": "Slight tail risk of +25bp"
+          },
+          {
+            "date": "2027-12-16",
+            "impliedRate": 0.08,
+            "moveBps": 3,
+            "prob": "Low-rate outlier in G10"
+          }
+        ],
+        "hawkishRisk": "Broad European inflation spillover could eventually nudge SARON swaps toward pricing a 25bp move off zero late in 2027.",
+        "dovishRisk": "Safe-haven CHF appreciation during equity stress could revive talk of negative rates or FX intervention."
+      },
+      "yields": {
+        "asOf": "2026-12-11",
+        "source": "Market snapshot (TradingEconomics / WGB)",
+        "live": false,
+        "longTenor": 30,
+        "now": {
+          "y2": 0.23,
+          "y5": 0.4,
+          "y10": 0.45,
+          "y30": 0.61
+        },
+        "d1w": {
+          "y2": -1,
+          "y5": -2,
+          "y10": -3,
+          "y30": -3
+        },
+        "d1m": {
+          "y2": 2,
+          "y5": -1,
+          "y10": -4,
+          "y30": -5
+        },
+        "d3m": {
+          "y2": 5,
+          "y5": 3,
+          "y10": 1,
+          "y30": -2
+        }
+      }
+    },
+    {
+      "id": "nz",
+      "country": "New Zealand",
+      "ccy": "NZD",
+      "bondName": "NZGBs",
+      "cb": "Reserve Bank of New Zealand",
+      "cbShort": "RBNZ",
+      "policy": {
+        "rate": 3,
+        "display": "3.00%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-12-09",
+        "cpi": 2.9,
+        "bias": "Hiking",
+        "nextMeeting": "2027-02-24",
+        "priced12mBps": 35,
+        "terminalRate": 3.35,
+        "meetings": [
+          {
+            "date": "2027-02-24",
+            "impliedRate": 3.15,
+            "moveBps": 15,
+            "prob": "~60% chance of follow-up +25bp"
+          },
+          {
+            "date": "2027-04-14",
+            "impliedRate": 3.25,
+            "moveBps": 10,
+            "prob": "~40% chance of additional hike"
+          },
+          {
+            "date": "2027-05-26",
+            "impliedRate": 3.33,
+            "moveBps": 8,
+            "prob": "Plateau near 3.35%"
+          },
+          {
+            "date": "2027-07-14",
+            "impliedRate": 3.35,
+            "moveBps": 2,
+            "prob": "Hold"
+          }
+        ],
+        "hawkishRisk": "Resumed tightening in December showed low tolerance for fuel-led CPI bounce; another upside inflation print could push OCR toward 3.50%.",
+        "dovishRisk": "Soft domestic housing and dairy export headwinds could force an early pause in Q1 2027."
+      },
+      "yields": {
+        "asOf": "2026-12-11",
+        "source": "Market snapshot (TradingEconomics / WGB)",
+        "live": false,
+        "longTenor": 20,
+        "now": {
+          "y2": 3.87,
+          "y5": 4.26,
+          "y10": 4.64,
+          "y30": 5.31
+        },
+        "d1w": {
+          "y2": 8,
+          "y5": 6,
+          "y10": 3,
+          "y30": 2
+        },
+        "d1m": {
+          "y2": 22,
+          "y5": 17,
+          "y10": 12,
+          "y30": 10
+        },
+        "d3m": {
+          "y2": 34,
+          "y5": 28,
+          "y10": 21,
+          "y30": 18
+        }
+      }
+    },
+    {
+      "id": "se",
+      "country": "Sweden",
+      "ccy": "SEK",
+      "bondName": "Swedish SGBs",
+      "cb": "Sveriges Riksbank",
+      "cbShort": "Riksbank",
+      "policy": {
+        "rate": 2,
+        "display": "2.00%",
+        "lastMove": "+25bp",
+        "lastDate": "2026-11-05",
+        "cpi": 2.4,
+        "bias": "Near peak",
+        "nextMeeting": "2026-12-16",
+        "priced12mBps": 20,
+        "terminalRate": 2.25,
+        "meetings": [
+          {
+            "date": "2026-12-16",
+            "impliedRate": 2.1,
+            "moveBps": 10,
+            "prob": "~40% chance of +25bp, else hold"
+          },
+          {
+            "date": "2027-02-03",
+            "impliedRate": 2.2,
+            "moveBps": 10,
+            "prob": "Gradual move toward 2.25%"
+          },
+          {
+            "date": "2027-03-24",
+            "impliedRate": 2.22,
+            "moveBps": 2,
+            "prob": "Hold at terminal"
+          },
+          {
+            "date": "2027-05-05",
+            "impliedRate": 2.2,
+            "moveBps": -2,
+            "prob": "Steady"
+          }
+        ],
+        "hawkishRisk": "A weaker SEK or an ECB move beyond 3.00% could compel the Riksbank to match with an extra 25bp in early 2027.",
+        "dovishRisk": "High variable-rate Swedish household debt makes consumption sensitive to rates above 2.00%, capping upside."
+      },
+      "yields": {
+        "asOf": "2026-12-11",
+        "source": "Market snapshot (WorldGovernmentBonds)",
+        "live": false,
+        "longTenor": 20,
+        "now": {
+          "y2": 2.67,
+          "y5": 2.7,
+          "y10": 2.88,
+          "y30": 3
+        },
+        "d1w": {
+          "y2": 3,
+          "y5": 2,
+          "y10": 0,
+          "y30": -1
+        },
+        "d1m": {
+          "y2": 11,
+          "y5": 7,
+          "y10": 4,
+          "y30": 2
+        },
+        "d3m": {
+          "y2": 19,
+          "y5": 13,
+          "y10": 9,
+          "y30": 7
+        }
+      }
+    },
+    {
+      "id": "no",
+      "country": "Norway",
+      "ccy": "NOK",
+      "bondName": "Norwegian NGBs",
+      "cb": "Norges Bank",
+      "cbShort": "Norges Bank",
+      "policy": {
+        "rate": 4.5,
+        "display": "4.50%",
+        "lastMove": "Hold",
+        "lastDate": "2026-11-05",
+        "cpi": 3.2,
+        "bias": "On hold / hawkish",
+        "nextMeeting": "2026-12-17",
+        "priced12mBps": -20,
+        "terminalRate": 4.3,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "impliedRate": 4.5,
+            "moveBps": 0,
+            "prob": "~92% priced for hold at 4.50%"
+          },
+          {
+            "date": "2027-01-21",
+            "impliedRate": 4.5,
+            "moveBps": 0,
+            "prob": "Extended plateau"
+          },
+          {
+            "date": "2027-03-25",
+            "impliedRate": 4.43,
+            "moveBps": -7,
+            "prob": "~30% chance of first -25bp cut"
+          },
+          {
+            "date": "2027-06-17",
+            "impliedRate": 4.3,
+            "moveBps": -13,
+            "prob": "Slow easing priced into H2 2027"
+          }
+        ],
+        "hawkishRisk": "Falling Brent crude risks weakening NOK, which would keep imported inflation sticky and delay any 2027 easing.",
+        "dovishRisk": "Deepening oil price weakness could slow mainland Norwegian activity enough to invert the curve further and bring cuts forward."
+      },
+      "yields": {
+        "asOf": "2026-12-11",
+        "source": "Market snapshot (Norges Bank / WGB)",
+        "live": false,
+        "longTenor": 20,
+        "now": {
+          "y2": 4.68,
+          "y5": 4.22,
+          "y10": 4.13,
+          "y30": 3.99
+        },
+        "d1w": {
+          "y2": -2,
+          "y5": -4,
+          "y10": -5,
+          "y30": -6
+        },
+        "d1m": {
+          "y2": 4,
+          "y5": -3,
+          "y10": -8,
+          "y30": -10
+        },
+        "d3m": {
+          "y2": 9,
+          "y5": -4,
+          "y10": -12,
+          "y30": -16
+        }
+      }
+    }
+  ],
+  "stale": []
+}

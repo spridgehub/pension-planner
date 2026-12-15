@@ -49,8 +49,10 @@ fi
 problems=""
 node scripts/fetch-market.js || problems="$problems BoE/ONS fetch;"
 node scripts/fetch-gilts.js || problems="$problems gilt prices fetch;"
+node scripts/fetch-gilt-history.js || problems="$problems gilt history update;"
 node scripts/fetch-assets.js || problems="$problems market prices fetch;"
 node scripts/fetch-commodity-stocks.js || problems="$problems commodity shares fetch;"
+node scripts/fetch-fixed-income.js || problems="$problems G10 fixed income fetch;"
 stale=$(node -e "const a=JSON.parse(require('fs').readFileSync('data/assets.json'));process.stdout.write((a.stale||[]).join(', '))")
 [ -n "$stale" ] && problems="$problems Yahoo series kept from last run ($stale);"
 node scripts/check-data.js || fail "data check failed:$problems (kept yesterday's data live)"
