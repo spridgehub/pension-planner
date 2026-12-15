@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-15T06:20:38.700Z",
+  "fetched": "2026-12-15T18:20:33.537Z",
   "researchAsOf": "2026-12-13",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
   "markets": [
@@ -127,33 +127,33 @@
         "dovishRisk": "With ~70bp of tightening already priced, any surprise deceleration in UK growth or unemployment could spark a sharp front-end gilt rally."
       },
       "yields": {
-        "asOf": "2026-12-10",
+        "asOf": "2026-12-11",
         "source": "Bank of England IADB & Tradeweb",
         "live": true,
         "longTenor": 30,
         "now": {
           "y2": 4.67,
-          "y5": 4.77,
-          "y10": 5.09,
-          "y30": 5.59
+          "y5": 4.67,
+          "y10": 5.02,
+          "y30": 5.53
         },
         "d1w": {
           "y2": 3,
-          "y5": -13,
+          "y5": -17,
           "y10": -14,
-          "y30": -14
+          "y30": -12
         },
         "d1m": {
           "y2": 14,
-          "y5": -10,
-          "y10": -12,
-          "y30": -9
+          "y5": -25,
+          "y10": -24,
+          "y30": -20
         },
         "d3m": {
           "y2": 18,
-          "y5": -18,
-          "y10": -29,
-          "y30": -37
+          "y5": -28,
+          "y10": -37,
+          "y30": -44
         }
       }
     },
@@ -204,33 +204,33 @@
         "dovishRisk": "German and French growth stagnation leaves the ECB vulnerable to pausing right after December's almost fully priced hike."
       },
       "yields": {
-        "asOf": "2026-12-11",
+        "asOf": "2026-12-14",
         "source": "ECB Euro Area AAA Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 2.92,
+          "y2": 2.94,
           "y5": 2.91,
-          "y10": 3.17,
-          "y30": 3.57
+          "y10": 3.16,
+          "y30": 3.55
         },
         "d1w": {
-          "y2": -9,
-          "y5": -12,
+          "y2": -7,
+          "y5": -10,
           "y10": -10,
-          "y30": -1
+          "y30": -3
         },
         "d1m": {
-          "y2": -15,
-          "y5": -22,
-          "y10": -20,
-          "y30": -5
+          "y2": -13,
+          "y5": -23,
+          "y10": -26,
+          "y30": -12
         },
         "d3m": {
-          "y2": -27,
-          "y5": -37,
+          "y2": -23,
+          "y5": -36,
           "y10": -38,
-          "y30": -23
+          "y30": -24
         }
       }
     },
@@ -358,33 +358,33 @@
         "dovishRisk": "Falling oil prices and mortgage-renewal pressure could cool housing quickly, capping rates near 2.75 to 3.00%."
       },
       "yields": {
-        "asOf": "2026-12-11",
+        "asOf": "2026-12-14",
         "source": "Bank of Canada Valet",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 3.15,
-          "y5": 3.29,
-          "y10": 3.59,
-          "y30": 4.01
+          "y2": 3.14,
+          "y5": 3.26,
+          "y10": 3.55,
+          "y30": 3.99
         },
         "d1w": {
-          "y2": -23,
-          "y5": -24,
-          "y10": -18,
-          "y30": -12
+          "y2": -22,
+          "y5": -25,
+          "y10": -20,
+          "y30": -14
         },
         "d1m": {
-          "y2": -18,
-          "y5": -24,
-          "y10": -19,
-          "y30": -8
+          "y2": -23,
+          "y5": -33,
+          "y10": -30,
+          "y30": -17
         },
         "d3m": {
-          "y2": -16,
-          "y5": -34,
-          "y10": -35,
-          "y30": -27
+          "y2": -21,
+          "y5": -39,
+          "y10": -40,
+          "y30": -29
         }
       }
     },
