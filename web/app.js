@@ -303,6 +303,7 @@
     document.querySelectorAll('section[data-tool]').forEach((el) => { el.hidden = el.dataset.tool !== id; });
     document.querySelectorAll('#toolbar button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
     if (scroll) $('tools').scrollIntoView({ behavior: PP.reduced ? 'auto' : 'smooth', block: 'start' });
+    window.syncRail?.();
   }
   $('toolbar').innerHTML = TOOLS.map(([k, t, d]) => `<button type="button" role="tab" data-t="${k}" aria-selected="false"><b>${t}</b><span>${d}</span></button>`).join('');
   $('toolbar').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { openTool(b.dataset.t); save(); }));
@@ -636,10 +637,18 @@
     const obsData = rows.map((r) => (r.source === 'observed' ? r.price : null));
     const curveData = rows.map((r, i) => (r.source === 'curve' || (curveCount > 0 && i === firstObsIdx) ? r.price : null));
     const labels = rows.map((r) => new Date(r.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
-    const ptR = rows.length <= 25 ? 2.5 : 0;
+    const ptR = rows.length <= 25 ? 3.2 : 0;
+    const blueGrad = (ctx) => {
+      const ch = ctx.chart, { chartArea } = ch;
+      if (!chartArea) return rgba(a, 0.16);
+      const g2 = ch.ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+      g2.addColorStop(0, rgba(a, 0.24));
+      g2.addColorStop(1, rgba(a, 0.0));
+      return g2;
+    };
     const ds = [];
-    if (curveCount > 0) ds.push({ label: 'BoE curve-implied', data: curveData, borderColor: grey, borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false, spanGaps: false });
-    if (observedCount > 0) ds.push({ label: 'Observed close', data: obsData, borderColor: a, backgroundColor: rgba(a, 0.14), borderWidth: 2, pointRadius: ptR, pointHoverRadius: 4, fill: curveCount === 0, spanGaps: false });
+    if (curveCount > 0) ds.push({ label: 'BoE curve-implied', data: curveData, borderColor: grey, borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false, tension: 0.2, spanGaps: false });
+    if (observedCount > 0) ds.push({ label: 'Observed close', data: obsData, borderColor: a, backgroundColor: blueGrad, borderWidth: 2.3, pointRadius: ptR, pointHoverRadius: 5, pointBackgroundColor: css('--panel-solid') || '#ffffff', pointBorderColor: a, pointBorderWidth: 2, fill: true, tension: 0.22, spanGaps: false });
     const oc = baseOptions({ xTitle: '', yTitle: 'Clean close', yMoney: false, legend: false });
     oc.scales.y.beginAtZero = false;
     oc.scales.y.ticks.callback = (v) => Number(v).toFixed(2);
@@ -904,6 +913,105 @@
   try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', rerender); } catch (e) { /* old browsers */ }
   new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+  // ---------- V22 left icon sidebar, context menu & theme toggle ----------
+  const THEME_KEY = 'pp_theme_v22';
+  const RAIL_NAMES = { retire: 'Retirement', gilts: 'Gilts', fi: 'Fixed income', equities: 'Equities', commodities: 'Commodities', tech: 'Tech stocks' };
+  const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+  const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    const btn = $('v22-theme');
+    if (btn) {
+      btn.innerHTML = `${t === 'dark' ? SUN_SVG : MOON_SVG}<span class="v22-lbl">Theme</span>`;
+      btn.dataset.tip = t === 'dark' ? 'Switch to frosted light' : 'Switch to dark glass';
+    }
+  }
+  try { applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'); } catch { applyTheme('light'); }
+  $('v22-theme')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+    applyTheme(next);
+  });
+  window.openGiltTool = () => openTool('gilts');
+  let activeRail = 'retire';
+  const ctxEl = $('v22-ctx'), ctxTitle = $('v22-ctx-title'), ctxLinks = $('v22-ctx-links');
+  function closeCtx() { if (ctxEl) ctxEl.hidden = true; }
+  function openCtx(key) {
+    if (!ctxEl || !ctxLinks) return;
+    const srcLinks = [...document.querySelectorAll(`.links a[data-in="${key}"]`)];
+    if (!srcLinks.length) { closeCtx(); return; }
+    ctxTitle.textContent = RAIL_NAMES[key] || key;
+    ctxLinks.innerHTML = srcLinks.map((a) => `<a href="${esc(a.getAttribute('href') || '#')}"${a.dataset.tab ? ` data-tab="${esc(a.dataset.tab)}"` : ''}>${esc(a.textContent)}</a>`).join('');
+    ctxLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeCtx();
+      const href = a.getAttribute('href') || '#';
+      if (a.dataset.tab) { openTab(a.dataset.tab); openTool('detail'); }
+      else if (TOOL_OF[href.slice(1)]) openTool(TOOL_OF[href.slice(1)]);
+      if (href.startsWith('#g-')) openTool('gilts');
+      const tgt = $(href.slice(1));
+      if (tgt) tgt.scrollIntoView({ behavior: PP.reduced ? 'auto' : 'smooth', block: 'start' });
+      else window.navigateTo?.(href);
+    }));
+    ctxEl.hidden = false;
+  }
+  window.syncRail = (navView, scrollTo) => {
+    const curView = navView || document.querySelector('.views a[aria-current="page"]')?.dataset.view || 'retire';
+    const isGilt = curView === 'retire' && (scrollTo === 'sec-gilts' || (scrollTo || '').startsWith('g-') || location.hash === '#sec-gilts' || state.tool === 'gilts');
+    activeRail = isGilt ? 'gilts' : curView;
+    document.querySelectorAll('#v22-rail [data-rail]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.rail === activeRail);
+    });
+    document.querySelectorAll('.links a[data-in]').forEach((a) => {
+      a.hidden = a.dataset.in !== activeRail;
+    });
+    const pill = $('nav-sec-pill');
+    if (pill) pill.textContent = RAIL_NAMES[activeRail] || 'Retirement';
+  };
+  const RAIL_DEFAULT = {
+    retire: '#sec-hero',
+    gilts: '#sec-gilts',
+    fi: '#fi-top',
+    equities: '#eq-now',
+    commodities: '#co-shares',
+    tech: '#tech-spot',
+  };
+  document.querySelectorAll('#v22-rail a[data-rail]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const rail = a.dataset.rail;
+    const wasActive = rail === activeRail;
+    if (wasActive) {
+      if (ctxEl && !ctxEl.hidden) closeCtx();
+      else openCtx(rail);
+      return;
+    }
+    closeCtx();
+    const targetHash = RAIL_DEFAULT[rail] || a.getAttribute('href') || `#${rail}`;
+    if (rail === 'gilts') {
+      openTool('gilts');
+      window.navigateTo?.(targetHash);
+      window.syncRail('retire', 'sec-gilts');
+    } else if (rail === 'retire') {
+      if (state.tool === 'gilts') openTool('history');
+      window.navigateTo?.(targetHash);
+      window.syncRail('retire', 'sec-hero');
+    } else {
+      window.navigateTo?.(targetHash);
+    }
+  }));
+  $('v22-ctx-close')?.addEventListener('click', closeCtx);
+  $('nav-sec-pill')?.addEventListener('click', () => {
+    if (ctxEl && !ctxEl.hidden) closeCtx();
+    else openCtx(activeRail);
+  });
+  document.addEventListener('click', (e) => {
+    if (!ctxEl || ctxEl.hidden) return;
+    if (ctxEl.contains(e.target) || $('v22-rail')?.contains(e.target) || $('nav-sec-pill')?.contains(e.target)) return;
+    closeCtx();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCtx(); });
+
   openTab(['annuities', 'inflation', 'longevity', 'all', 'method'].includes(state.tab) ? state.tab : 'annuities');
   renderMarket();
   renderPickers();
@@ -911,6 +1019,7 @@
   renderGilts();
   openTool(state.tool);
   toolFromHash();
+  window.syncRail();
   run();
   PP.reveal();
 })();

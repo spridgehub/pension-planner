@@ -653,8 +653,11 @@
     for (const [k, id] of Object.entries(VIEWS)) $(id).hidden = k !== view;
     const mid = view === 'market' ? (scrollTo || '').slice(2) : null;
     const navView = view === 'market' ? (EQ.includes(mid) ? 'equities' : 'commodities') : view;
+    if (view === 'retire' && (scrollTo === 'sec-gilts' || (scrollTo || '').startsWith('g-'))) {
+      window.openGiltTool?.();
+    }
     document.querySelectorAll('.views a').forEach((a) => (a.dataset.view === navView ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    document.querySelectorAll('.links a[data-in]').forEach((a) => { a.hidden = a.dataset.in !== navView; });
+    window.syncRail?.(navView, scrollTo);
     if (view === 'fi') {
       try { window.FIView?.render(); } catch (err) { console.error(err); }
       document.title = 'Fixed income · Pension Planner';
@@ -686,6 +689,15 @@
     if (target && !['equities', 'commodities', 'retirement'].includes(scrollTo)) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
+  function navigateTo(hash) {
+    const clean = hash.startsWith('#') ? hash : `#${hash}`;
+    if (location.hash !== clean) history.replaceState(null, '', clean);
+    const v = viewFor(clean), changing = $(VIEWS[v])?.hidden;
+    const go = () => show(v, clean.slice(1), true);
+    if (changing) PP.transition(go); else go();
+    setTimeout(() => PP.reveal(), 60);
+  }
+  window.navigateTo = navigateTo;
   window.addEventListener('hashchange', () => {
     const v = viewFor(location.hash), changing = $(VIEWS[v])?.hidden;
     if (changing) PP.transition(() => show(v, location.hash.slice(1))); else show(v, location.hash.slice(1));
