@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-16T13:20:44.710Z",
+  "fetched": "2026-12-16T15:20:36.017Z",
   "researchAsOf": "2026-12-13",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
   "markets": [
@@ -358,33 +358,33 @@
         "dovishRisk": "Falling oil prices and mortgage-renewal pressure could cool housing quickly, capping rates near 2.75 to 3.00%."
       },
       "yields": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "source": "Bank of Canada Valet",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 3.14,
-          "y5": 3.26,
-          "y10": 3.55,
-          "y30": 3.99
+          "y2": 3.13,
+          "y5": 3.25,
+          "y10": 3.56,
+          "y30": 4
         },
         "d1w": {
           "y2": -22,
-          "y5": -25,
-          "y10": -20,
-          "y30": -14
+          "y5": -23,
+          "y10": -15,
+          "y30": -10
         },
         "d1m": {
-          "y2": -23,
-          "y5": -33,
-          "y10": -30,
-          "y30": -17
+          "y2": -17,
+          "y5": -28,
+          "y10": -25,
+          "y30": -13
         },
         "d3m": {
-          "y2": -21,
-          "y5": -39,
-          "y10": -40,
-          "y30": -29
+          "y2": -24,
+          "y5": -40,
+          "y10": -38,
+          "y30": -27
         }
       }
     },
@@ -774,7 +774,5 @@
       }
     }
   ],
-  "stale": [
-    "de"
-  ]
+  "stale": []
 }
