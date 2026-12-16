@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-16T11:20:40.855Z",
+  "fetched": "2026-12-16T13:20:44.710Z",
   "researchAsOf": "2026-12-13",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
   "markets": [
@@ -774,5 +774,7 @@
       }
     }
   ],
-  "stale": []
+  "stale": [
+    "de"
+  ]
 }
