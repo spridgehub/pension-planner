@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-16T09:20:37.642Z",
+  "fetched": "2026-12-16T11:20:40.855Z",
   "researchAsOf": "2026-12-13",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
   "markets": [
@@ -127,33 +127,33 @@
         "dovishRisk": "With ~70bp of tightening already priced, any surprise deceleration in UK growth or unemployment could spark a sharp front-end gilt rally."
       },
       "yields": {
-        "asOf": "2026-12-11",
+        "asOf": "2026-12-14",
         "source": "Bank of England IADB & Tradeweb",
         "live": true,
         "longTenor": 30,
         "now": {
           "y2": 4.67,
-          "y5": 4.67,
-          "y10": 5.02,
+          "y5": 4.66,
+          "y10": 5.01,
           "y30": 5.53
         },
         "d1w": {
           "y2": 3,
-          "y5": -17,
-          "y10": -14,
-          "y30": -12
+          "y5": -14,
+          "y10": -12,
+          "y30": -10
         },
         "d1m": {
           "y2": 14,
-          "y5": -25,
-          "y10": -24,
-          "y30": -20
+          "y5": -30,
+          "y10": -31,
+          "y30": -28
         },
         "d3m": {
           "y2": 18,
-          "y5": -28,
-          "y10": -37,
-          "y30": -44
+          "y5": -16,
+          "y10": -28,
+          "y30": -36
         }
       }
     },
@@ -204,33 +204,33 @@
         "dovishRisk": "German and French growth stagnation leaves the ECB vulnerable to pausing right after December's almost fully priced hike."
       },
       "yields": {
-        "asOf": "2026-12-14",
+        "asOf": "2026-12-15",
         "source": "ECB Euro Area AAA Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 2.94,
+          "y2": 2.92,
           "y5": 2.91,
           "y10": 3.16,
-          "y30": 3.55
+          "y30": 3.57
         },
         "d1w": {
           "y2": -7,
-          "y5": -10,
-          "y10": -10,
-          "y30": -3
+          "y5": -8,
+          "y10": -7,
+          "y30": 2
         },
         "d1m": {
-          "y2": -13,
-          "y5": -23,
+          "y2": -19,
+          "y5": -27,
           "y10": -26,
-          "y30": -12
+          "y30": -11
         },
         "d3m": {
           "y2": -23,
-          "y5": -36,
-          "y10": -38,
-          "y30": -24
+          "y5": -33,
+          "y10": -33,
+          "y30": -18
         }
       }
     },
