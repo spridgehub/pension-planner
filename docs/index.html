@@ -918,11 +918,17 @@ td.dim { color: var(--ink-4); }
             <span class="section-lbl" id="g-close-lbl">Closing prices</span>
             <div class="g-series-meta" id="g-close-meta"></div>
           </div>
-          <div class="seg" id="g-close-per" aria-label="Closing price history window">
-            <button type="button" data-v="obs" aria-pressed="false">Observed</button>
-            <button type="button" data-v="1m" aria-pressed="true">1m</button>
-            <button type="button" data-v="3m" aria-pressed="false">3m</button>
-            <button type="button" data-v="1y" aria-pressed="false">1y</button>
+          <div class="g-series-ctls">
+            <div class="seg" id="g-close-mode" aria-label="Closing chart series">
+              <button type="button" data-v="both" aria-pressed="true">Price + yield</button>
+              <button type="button" data-v="bp" aria-pressed="false">Yield moves (bp)</button>
+            </div>
+            <div class="seg" id="g-close-per" aria-label="Closing price history window">
+              <button type="button" data-v="obs" aria-pressed="false">Observed</button>
+              <button type="button" data-v="1m" aria-pressed="true">1m</button>
+              <button type="button" data-v="3m" aria-pressed="false">3m</button>
+              <button type="button" data-v="1y" aria-pressed="false">1y</button>
+            </div>
           </div>
         </div>
         <div class="grid">
@@ -2183,7 +2189,7 @@ td.dim { color: var(--ink-4); }
 
 
   // ---------- gilt calculator ----------
-  const G = { mode: 'growth', shift: 0, show: 'total', lookback: 10, infl: 'implied', real: false, measure: 'value', series: 'aim', mat: 'all', sortKey: 'maturity', sortDir: 1, closePer: '1m' };
+  const G = { mode: 'growth', shift: 0, show: 'total', lookback: 10, infl: 'implied', real: false, measure: 'value', series: 'aim', mat: 'all', sortKey: 'maturity', sortDir: 1, closePer: '1m', closeMode: 'both' };
   const G_AMOUNTS = [10000, 25000, 50000, 100000, 250000];
   const G_SHIFTS = [-200, -150, -100, -50, 0, 50, 100, 150, 200];
   const G_DEFAULT = { growth: 'Treasury 0.375% 2030', income: 'Treasury 4.125% 2029' };
@@ -2267,10 +2273,11 @@ td.dim { color: var(--ink-4); }
   }
   function renderGiltClosing(g) {
     document.querySelectorAll('#g-close-per button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === G.closePer)));
+    document.querySelectorAll('#g-close-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === G.closeMode)));
     const hist = E.giltClosingHistory(g, { period: G.closePer });
     const rows = hist.rows;
     const short = g.name.replace(/^Treasury\s+/i, '');
-    $('g-close-lbl').innerHTML = `Closing prices<span>${esc(short)} · clean price per £100</span>`;
+    $('g-close-lbl').innerHTML = `Closing prices &amp; yield moves<span>${esc(short)} · clean price per £100</span>`;
     if (!rows.length) {
       $('g-close-meta').textContent = 'No closing history available yet.';
       $('tbl-gclose').innerHTML = '';
@@ -2279,39 +2286,98 @@ td.dim { color: var(--ink-4); }
     const { latest, high, low, periodChange, periodChangePct, periodYieldBp, observedCount, curveCount } = hist;
     const sgn = (x) => (x > 0.0005 ? '+' : (x < -0.0005 ? '−' : ''));
     const bpSgn = (x) => (Math.round(x) > 0 ? '+' : (Math.round(x) < 0 ? '−' : ''));
-    $('g-close-meta').textContent = `Last ${latest.price.toFixed(2)} (${fmtDate(latest.date, true)}) · ${sgn(periodChange)}${Math.abs(periodChange).toFixed(2)} (${sgn(periodChangePct)}${Math.abs(periodChangePct * 100).toFixed(2)}%, ${bpSgn(periodYieldBp)}${Math.abs(Math.round(periodYieldBp))}bp) · High ${high.price.toFixed(2)} · Low ${low.price.toFixed(2)}`;
-    const a = css('--accent-ink'), grey = css('--grey');
+    $('g-close-meta').textContent = `Last ${latest.price.toFixed(2)} · ${pc(latest.yield, 2)} (${fmtDate(latest.date, true)}) · ${sgn(periodChange)}${Math.abs(periodChange).toFixed(2)} (${bpSgn(periodYieldBp)}${Math.abs(Math.round(periodYieldBp))}bp) · High ${high.price.toFixed(2)} · Low ${low.price.toFixed(2)}`;
+    const a = css('--accent-ink'), grey = css('--grey'), amber = css('--amber'), good = css('--good'), bad = css('--bad');
     const firstObsIdx = rows.findIndex((r) => r.source === 'observed');
     const obsData = rows.map((r) => (r.source === 'observed' ? r.price : null));
     const curveData = rows.map((r, i) => (r.source === 'curve' || (curveCount > 0 && i === firstObsIdx) ? r.price : null));
+    const yieldPct = rows.map((r) => +(r.yield * 100).toFixed(3));
+    const yieldBp = rows.map((r) => Math.round(r.yieldChangeBp * 10) / 10);
     const labels = rows.map((r) => new Date(r.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
-    const ptR = rows.length <= 25 ? 3.2 : 0;
+    const ptR = rows.length <= 25 ? 3 : 0;
     const blueGrad = (ctx) => {
       const ch = ctx.chart, { chartArea } = ch;
       if (!chartArea) return rgba(a, 0.16);
       const g2 = ch.ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-      g2.addColorStop(0, rgba(a, 0.24));
+      g2.addColorStop(0, rgba(a, 0.22));
       g2.addColorStop(1, rgba(a, 0.0));
       return g2;
     };
+    const isBp = G.closeMode === 'bp';
     const ds = [];
-    if (curveCount > 0) ds.push({ label: 'BoE curve-implied', data: curveData, borderColor: grey, borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false, tension: 0.2, spanGaps: false });
-    if (observedCount > 0) ds.push({ label: 'Observed close', data: obsData, borderColor: a, backgroundColor: blueGrad, borderWidth: 2.3, pointRadius: ptR, pointHoverRadius: 5, pointBackgroundColor: css('--panel-solid') || '#ffffff', pointBorderColor: a, pointBorderWidth: 2, fill: true, tension: 0.22, spanGaps: false });
-    const oc = baseOptions({ xTitle: '', yTitle: 'Clean close', yMoney: false, legend: false });
-    oc.scales.y.beginAtZero = false;
-    oc.scales.y.ticks.callback = (v) => Number(v).toFixed(2);
-    oc.plugins.tooltip.filter = (t) => !(t.datasetIndex === 0 && curveCount > 0 && t.dataIndex === firstObsIdx);
+    if (isBp) {
+      ds.push({
+        type: 'bar',
+        label: 'Daily yield move (bp)',
+        data: yieldBp,
+        yAxisID: 'y',
+        backgroundColor: yieldBp.map((x) => (x > 0 ? rgba(bad, 0.72) : rgba(good, 0.72))),
+        borderRadius: 4,
+        maxBarThickness: 14,
+      });
+      ds.push({
+        type: 'line',
+        label: 'Yield %',
+        data: yieldPct,
+        yAxisID: 'yYield',
+        borderColor: amber,
+        borderWidth: 2,
+        pointRadius: ptR ? 2.2 : 0,
+        pointHoverRadius: 4,
+        pointBackgroundColor: css('--panel-solid') || '#ffffff',
+        pointBorderColor: amber,
+        pointBorderWidth: 1.8,
+        fill: false,
+        tension: 0.2,
+      });
+    } else {
+      if (curveCount > 0) ds.push({ label: 'BoE curve-implied', data: curveData, yAxisID: 'y', borderColor: grey, borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false, tension: 0.2, spanGaps: false });
+      if (observedCount > 0) ds.push({ label: 'Observed close', data: obsData, yAxisID: 'y', borderColor: a, backgroundColor: blueGrad, borderWidth: 2.3, pointRadius: ptR, pointHoverRadius: 5, pointBackgroundColor: css('--panel-solid') || '#ffffff', pointBorderColor: a, pointBorderWidth: 2, fill: true, tension: 0.22, spanGaps: false });
+      ds.push({
+        label: 'Yield %',
+        data: yieldPct,
+        yAxisID: 'yYield',
+        borderColor: amber,
+        borderWidth: 1.9,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        fill: false,
+        tension: 0.2,
+      });
+    }
+    const oc = baseOptions({ xTitle: '', yTitle: isBp ? 'Daily yield move (bp)' : 'Clean close', yMoney: false, legend: false });
+    oc.scales.y.beginAtZero = isBp;
+    oc.scales.y.ticks.callback = (v) => (isBp ? `${v > 0 ? '+' : ''}${Math.round(v)}bp` : Number(v).toFixed(2));
+    oc.scales.yYield = {
+      position: 'right',
+      beginAtZero: false,
+      grid: { drawOnChartArea: false },
+      ticks: {
+        color: amber,
+        font: { family: css('--font-num'), size: 11 },
+        callback: (v) => `${Number(v).toFixed(2)}%`,
+      },
+      title: { display: true, text: 'Yield %', color: amber, font: { family: css('--font-ui'), size: 11, weight: '600' } },
+    };
+    oc.plugins.tooltip.filter = (t) => (!isBp ? !(t.datasetIndex === 0 && curveCount > 0 && t.dataIndex === firstObsIdx) : true);
     oc.plugins.tooltip.callbacks = {
       title: (it) => fmtDate(rows[it[0].dataIndex].date, true),
       label: (c) => {
         const r = rows[c.dataIndex];
+        const bp = Math.round(r.yieldChangeBp);
+        const bpStr = bp === 0 ? '0bp' : `${bp > 0 ? '+' : '−'}${Math.abs(bp)}bp`;
+        if (c.dataset.label === 'Yield %') return `Yield: ${pc(r.yield, 2)} (${bpStr})`;
+        if (c.dataset.label === 'Daily yield move (bp)') return `Yield move: ${bpStr} · close ${r.price.toFixed(2)}`;
         const ch = Math.abs(r.change) < 0.005 ? '0.00' : `${r.change > 0 ? '+' : '−'}${Math.abs(r.change).toFixed(2)}`;
-        return `${r.source === 'observed' ? 'Observed' : 'BoE curve'}: ${r.price.toFixed(2)} (${ch}) · yield ${pc(r.yield, 2)}`;
+        return `${r.source === 'observed' ? 'Observed' : 'BoE curve'} close: ${r.price.toFixed(2)} (${ch})`;
       },
     };
-    chart('ch-gclose', { type: 'line', data: { labels, datasets: ds }, options: oc });
-    $('g-close-key').innerHTML = (observedCount > 0 ? `<span><i style="background:${a};height:2px"></i>observed close (${observedCount})</span>` : '')
-      + (curveCount > 0 ? `<span><i style="background:transparent;border-top:2px dashed ${grey};height:0;vertical-align:3px"></i>BoE curve-implied (${curveCount})</span>` : '');
+    chart('ch-gclose', { type: isBp ? 'bar' : 'line', data: { labels, datasets: ds }, options: oc });
+    $('g-close-key').innerHTML = isBp
+      ? `<span><i style="background:${good}"></i>yield down (price up)</span><span><i style="background:${bad}"></i>yield up (price down)</span><span><i style="background:${amber};height:2px"></i>yield % (right axis)</span>`
+      : (observedCount > 0 ? `<span><i style="background:${a};height:2px"></i>observed close (${observedCount})</span>` : '')
+        + (curveCount > 0 ? `<span><i style="background:transparent;border-top:2px dashed ${grey};height:0;vertical-align:3px"></i>BoE curve (${curveCount})</span>` : '')
+        + `<span><i style="background:${amber};height:2px"></i>yield % (right axis)</span>`;
     const rev = [...rows].reverse();
     $('tbl-gclose').innerHTML = `<thead><tr><th>Date</th><th>Clean close</th><th>Day chg</th><th>Yield</th><th>Yield chg</th><th>Source</th></tr></thead><tbody>${rev.map((r, i) => {
       const chCls = r.change > 0.005 ? 'g-up' : (r.change < -0.005 ? 'g-dn' : '');
@@ -2529,6 +2595,7 @@ td.dim { color: var(--ink-4); }
   document.querySelectorAll('#g-series button').forEach((b) => b.addEventListener('click', () => { G.series = b.dataset.v; setupGilts(true); renderGilts(); }));
   document.querySelectorAll('#g-mat button').forEach((b) => b.addEventListener('click', () => { G.mat = b.dataset.v; renderGilts(); }));
   document.querySelectorAll('#g-close-per button').forEach((b) => b.addEventListener('click', () => { G.closePer = b.dataset.v; renderGilts(); }));
+  document.querySelectorAll('#g-close-mode button').forEach((b) => b.addEventListener('click', () => { G.closeMode = b.dataset.v; renderGilts(); }));
   ['g-amount', 'g-other'].forEach((id) => $(id).addEventListener('input', () => { clearTimeout(G.t); G.t = setTimeout(renderGilts, 250); }));
   $('g-tax').addEventListener('change', renderGilts);
   $('g-horizon').addEventListener('change', renderGilts);

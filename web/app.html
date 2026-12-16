@@ -864,11 +864,17 @@ td.dim { color: var(--ink-4); }
             <span class="section-lbl" id="g-close-lbl">Closing prices</span>
             <div class="g-series-meta" id="g-close-meta"></div>
           </div>
-          <div class="seg" id="g-close-per" aria-label="Closing price history window">
-            <button type="button" data-v="obs" aria-pressed="false">Observed</button>
-            <button type="button" data-v="1m" aria-pressed="true">1m</button>
-            <button type="button" data-v="3m" aria-pressed="false">3m</button>
-            <button type="button" data-v="1y" aria-pressed="false">1y</button>
+          <div class="g-series-ctls">
+            <div class="seg" id="g-close-mode" aria-label="Closing chart series">
+              <button type="button" data-v="both" aria-pressed="true">Price + yield</button>
+              <button type="button" data-v="bp" aria-pressed="false">Yield moves (bp)</button>
+            </div>
+            <div class="seg" id="g-close-per" aria-label="Closing price history window">
+              <button type="button" data-v="obs" aria-pressed="false">Observed</button>
+              <button type="button" data-v="1m" aria-pressed="true">1m</button>
+              <button type="button" data-v="3m" aria-pressed="false">3m</button>
+              <button type="button" data-v="1y" aria-pressed="false">1y</button>
+            </div>
           </div>
         </div>
         <div class="grid">
