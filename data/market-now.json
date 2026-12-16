@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T06:20:06.063Z",
+ "fetched": "2026-12-16T09:20:06.846Z",
  "sources": {
   "boe": "Bank of England Statistical Interactive Database (IUDBEDR, IUDMNZC, IUDLNZC, IUDLRZC, IUDLIZC, IUDSRZC, IUDSIZC)",
   "ons": "ONS CPI annual rate 00: all items (D7G7)"
@@ -35,7 +35,7 @@
   },
   "cpi": {
    "value": 0.036000000000000004,
-   "date": "2026-10"
+   "date": "2026-11"
   }
  },
  "changes": {
@@ -1140,7 +1140,7 @@
    "implied20": 0.031321,
    "real5": 0.016228,
    "implied5": 0.032122000000000005,
-   "cpi": null
+   "cpi": 0.036000000000000004
   },
   {
    "month": "2026-12",
