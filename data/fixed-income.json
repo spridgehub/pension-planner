@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-17T18:20:58.923Z",
+  "fetched": "2026-12-18T15:20:38.719Z",
   "researchAsOf": "2026-12-13",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
   "markets": [
@@ -50,33 +50,33 @@
         "dovishRisk": "A sharp equity wealth-effect hit from the AI unwind or softer payrolls could halt tightening after January, triggering a violent bull steepening led by 2Y Treasuries."
       },
       "yields": {
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-17",
         "source": "US Treasury Daily Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 4.71,
-          "y5": 4.73,
-          "y10": 4.9,
-          "y30": 5.3
+          "y2": 4.81,
+          "y5": 4.82,
+          "y10": 4.99,
+          "y30": 5.38
         },
         "d1w": {
-          "y2": -7,
-          "y5": -5,
-          "y10": -2,
-          "y30": -1
+          "y2": 3,
+          "y5": 4,
+          "y10": 6,
+          "y30": 8
         },
         "d1m": {
-          "y2": -12,
-          "y5": -20,
-          "y10": -22,
-          "y30": -16
+          "y2": 1,
+          "y5": -8,
+          "y10": -11,
+          "y30": -8
         },
         "d3m": {
-          "y2": 4,
-          "y5": -10,
-          "y10": -10,
-          "y30": -6
+          "y2": 7,
+          "y5": -4,
+          "y10": -2,
+          "y30": 3
         }
       }
     },
@@ -127,33 +127,33 @@
         "dovishRisk": "With ~70bp of tightening already priced, any surprise deceleration in UK growth or unemployment could spark a sharp front-end gilt rally."
       },
       "yields": {
-        "asOf": "2026-12-15",
+        "asOf": "2026-12-16",
         "source": "Bank of England IADB & Tradeweb",
         "live": true,
         "longTenor": 30,
         "now": {
           "y2": 4.67,
-          "y5": 4.61,
-          "y10": 4.98,
-          "y30": 5.52
+          "y5": 4.58,
+          "y10": 4.97,
+          "y30": 5.55
         },
         "d1w": {
           "y2": 3,
-          "y5": -18,
-          "y10": -13,
-          "y30": -8
+          "y5": -21,
+          "y10": -14,
+          "y30": -6
         },
         "d1m": {
           "y2": 14,
-          "y5": -37,
-          "y10": -36,
-          "y30": -30
+          "y5": -43,
+          "y10": -40,
+          "y30": -31
         },
         "d3m": {
           "y2": 18,
-          "y5": -16,
-          "y10": -23,
-          "y30": -25
+          "y5": -31,
+          "y10": -32,
+          "y30": -24
         }
       }
     },
@@ -204,33 +204,33 @@
         "dovishRisk": "German and French growth stagnation leaves the ECB vulnerable to pausing right after December's almost fully priced hike."
       },
       "yields": {
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-17",
         "source": "ECB Euro Area AAA Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 2.87,
-          "y5": 2.87,
-          "y10": 3.15,
-          "y30": 3.56
+          "y2": 2.97,
+          "y5": 2.96,
+          "y10": 3.21,
+          "y30": 3.6
         },
         "d1w": {
-          "y2": -11,
-          "y5": -12,
-          "y10": -8,
-          "y30": -3
+          "y2": -1,
+          "y5": -1,
+          "y10": 1,
+          "y30": 3
         },
         "d1m": {
-          "y2": -23,
-          "y5": -29,
-          "y10": -27,
-          "y30": -12
+          "y2": -12,
+          "y5": -19,
+          "y10": -20,
+          "y30": -7
         },
         "d3m": {
-          "y2": -35,
-          "y5": -43,
-          "y10": -38,
-          "y30": -19
+          "y2": -18,
+          "y5": -27,
+          "y10": -26,
+          "y30": -12
         }
       }
     },
@@ -281,33 +281,33 @@
         "dovishRisk": "A sharp JPY rally during global risk-off or weak domestic consumption could slow BoJ hikes after December."
       },
       "yields": {
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-17",
         "source": "Japan Ministry of Finance JGB Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 1.82,
-          "y5": 2.06,
-          "y10": 2.61,
-          "y30": 3.87
+          "y2": 1.86,
+          "y5": 2.14,
+          "y10": 2.7,
+          "y30": 3.94
         },
         "d1w": {
-          "y2": 0,
-          "y5": -3,
-          "y10": -8,
-          "y30": -8
+          "y2": 4,
+          "y5": 6,
+          "y10": 2,
+          "y30": -1
         },
         "d1m": {
-          "y2": -6,
-          "y5": -21,
-          "y10": -31,
-          "y30": -20
+          "y2": -1,
+          "y5": -13,
+          "y10": -22,
+          "y30": -13
         },
         "d3m": {
-          "y2": 0,
-          "y5": -19,
-          "y10": -31,
-          "y30": -13
+          "y2": 2,
+          "y5": -15,
+          "y10": -29,
+          "y30": -8
         }
       }
     },
@@ -435,32 +435,32 @@
         "dovishRisk": "China commodity softness and slowing domestic demand could pull RBA rate cuts forward into Q1 2027, driving bull steepening in 2s10s."
       },
       "yields": {
-        "asOf": "2026-12-09",
+        "asOf": "2026-12-16",
         "source": "Reserve Bank of Australia F2",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 4.54,
-          "y5": 4.44,
-          "y10": 4.76,
+          "y2": 4.46,
+          "y5": 4.34,
+          "y10": 4.67,
           "y30": 5.27
         },
         "d1w": {
-          "y2": -12,
-          "y5": -15,
-          "y10": -16,
+          "y2": -8,
+          "y5": -10,
+          "y10": -9,
           "y30": 1
         },
         "d1m": {
-          "y2": -20,
-          "y5": -25,
-          "y10": -23,
+          "y2": -40,
+          "y5": -48,
+          "y10": -47,
           "y30": 2
         },
         "d3m": {
-          "y2": -32,
-          "y5": -46,
-          "y10": -48,
+          "y2": -51,
+          "y5": -67,
+          "y10": -63,
           "y30": 5
         }
       }
