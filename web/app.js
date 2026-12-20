@@ -252,6 +252,7 @@
     $('fan-h').textContent = `${r.short}: likely ${gbpk(y85.likely)} a year at ${age}, 1 in 10 futures below ${gbpk(y85.prudent)}, 1 in 10 above ${gbpk(y85.upside)}.`;
     $('fan-key').innerHTML = `<span><i style="background:${rgba(a, 0.2)}"></i>8 in 10 futures</span><span><i style="background:${rgba(a, 0.38)}"></i>middle half</span><span><i style="background:${a};height:2px"></i>likely</span>${ess > 0 ? `<span><i style="border-top:1px dashed ${css('--ink-3')};height:0"></i>essentials ${gbpk(ess)}</span>` : ''}`;
     renderHero(r, age, y85);
+    updateJourneyStage(r, h, ys);
     const ann = r.annuities.map((x) => `${gbp(x.purchase)} buys ${E.describeSpec(x.spec)} at ${gbp(x.income)} a year`).join('; ');
     $('fan-sub').textContent = `${ann ? ann + '. ' : ''}${gbp(r.investedAtStart)} stays invested. Income steps down where one partner dies and their State Pension stops.`;
   }
@@ -985,7 +986,7 @@
     const btn = $('v22-theme');
     if (btn) {
       btn.innerHTML = `${t === 'dark' ? SUN_SVG : MOON_SVG}<span class="v22-lbl">Theme</span>`;
-      btn.dataset.tip = t === 'dark' ? 'Switch to frosted light' : 'Switch to dark glass';
+      btn.dataset.tip = t === 'dark' ? 'Switch to sterling stone' : 'Switch to dark ink';
     }
   }
   try { applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'); } catch { applyTheme('light'); }
@@ -1073,6 +1074,200 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCtx(); });
 
+  // ---------- Scrolltide ONE Scroll Moment (drawn trajectory), reveals & fitText ----------
+  const stClamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+  const stRange = (v, a, b) => stClamp((v - a) / Math.max(1e-6, b - a));
+  const stEase = (t) => 1 - (1 - t) ** 3;
+  let journeyData = null;
+  let journeyCurStep = -1;
+  let journeyLastP = -1;
+
+  function updateJourneyStage(r, h, ys) {
+    const stage = $('sec-journey');
+    if (!stage || !ys || ys.length < 3) return;
+    const startAge = ys[0].age;
+    const endAge = ys[ys.length - 1].age;
+    const spa = h.person?.statePensionAge ?? 67;
+    const i1 = ys.findIndex((b) => b.age >= Math.max(startAge + 2, Math.min(spa, endAge - 6)));
+    const split1 = i1 > 0 && i1 < ys.length - 2 ? i1 : Math.floor(ys.length / 3);
+    const i2 = ys.findIndex((b) => b.age >= Math.max(ys[split1].age + 3, Math.min(85, endAge - 2)));
+    const split2 = i2 > split1 && i2 < ys.length - 1 ? i2 : Math.floor((ys.length * 2) / 3);
+
+    const ess = h.essentialSpending || 0;
+    const maxInc = Math.max(ess * 1.15, ...ys.map((b) => b.income?.likely || 0), 10000) * 1.12;
+    const X0 = 36, X1 = 964, Y0 = 28, Y1 = 232;
+    const px = (idx) => X0 + (idx / Math.max(1, ys.length - 1)) * (X1 - X0);
+    const py = (val) => Y1 - stClamp((val || 0) / maxInc) * (Y1 - Y0);
+
+    const slicePath = (from, to) => {
+      let d = '';
+      for (let i = from; i <= to; i++) {
+        d += `${i === from ? 'M' : 'L'}${px(i).toFixed(1)} ${py(ys[i].income?.likely).toFixed(1)} `;
+      }
+      return d.trim();
+    };
+    const segs = [
+      slicePath(0, split1),
+      slicePath(split1, split2),
+      slicePath(split2, ys.length - 1),
+    ];
+    segs.forEach((d, i) => {
+      const g = $(`st-g${i}`), l = $(`st-leg-${i}`);
+      if (g) g.setAttribute('d', d);
+      if (l) l.setAttribute('d', d);
+    });
+
+    const floorY = py(ess);
+    const fl = $('st-floor-line'), ft = $('st-floor-txt');
+    if (fl && ft) {
+      fl.style.display = ess > 0 ? '' : 'none';
+      ft.style.display = ess > 0 ? '' : 'none';
+      fl.setAttribute('y1', floorY.toFixed(1));
+      fl.setAttribute('y2', floorY.toFixed(1));
+      ft.setAttribute('y', (floorY - 7).toFixed(1));
+      ft.textContent = `Essentials ${gbpk(ess)}/yr`;
+    }
+
+    const mk = $('st-markers');
+    if (mk) {
+      const pts = [
+        [0, `Age ${ys[0].age}`],
+        [split1, `Age ${ys[split1].age}${ys[split1].age === spa ? ' · SP' : ''}`],
+        [split2, `Age ${ys[split2].age}`],
+        [ys.length - 1, `Age ${endAge}`],
+      ];
+      mk.innerHTML = pts.map(([idx, lbl], k) => {
+        const x = px(idx).toFixed(1);
+        const anchor = k === 0 ? 'start' : k === pts.length - 1 ? 'end' : 'middle';
+        return `<line x1="${x}" y1="238" x2="${x}" y2="246" stroke="var(--rule)" stroke-width="1"/><text class="st-axis-lbl" x="${x}" y="264" text-anchor="${anchor}">${esc(lbl)}</text>`;
+      }).join('');
+    }
+
+    const sLbl = $('st-strat-lbl');
+    if (sLbl) sLbl.textContent = `${r.short} · age ${startAge} to ${endAge}`;
+    const essEl = $('st-ess');
+    if (essEl) essEl.textContent = ess > 0 ? `${gbpk(ess)}/yr` : 'n/a';
+
+    const yStart = ys[0].income || {};
+    const yMid = ys[split1].income || {};
+    const yLate = ys[split2].income || {};
+    const yEnd = ys[ys.length - 1].income || {};
+    const steps = [
+      {
+        title: `1. The bridge (age ${startAge} to ${ys[split1].age})`,
+        body: `Your pot carries the load first: likely ${gbp(Math.round((yStart.likely || 0) / 100) * 100)} a year at ${startAge}, stepping to ${gbp(Math.round((yMid.likely || 0) / 100) * 100)} once State Pension joins.`,
+      },
+      {
+        title: `2. The plateau (age ${ys[split1].age} to ${ys[split2].age})`,
+        body: `State Pension locks in the floor. At age ${ys[split2].age}, likely income is ${gbp(Math.round((yLate.likely || 0) / 100) * 100)} a year, or ${gbp(Math.round((yLate.prudent || 0) / 100) * 100)} in a 1-in-10 bad run.`,
+      },
+      {
+        title: `3. The long tail (age ${ys[split2].age} to ${endAge})`,
+        body: `${odds(1 - (r.pDepleted || 0))} futures still hold invested capital to ${endAge}, with likely income of ${gbp(Math.round((yEnd.likely || 0) / 100) * 100)} a year in today's money.`,
+      },
+    ];
+    journeyData = { ys, steps, legs: [$('st-leg-0'), $('st-leg-1'), $('st-leg-2')].filter(Boolean) };
+    journeyCurStep = -1;
+    journeyLastP = -1;
+    renderJourneyFrame(PP.reduced ? 1 : 0.08, true);
+  }
+
+  function renderJourneyFrame(p, force) {
+    if (!journeyData) return;
+    if (!force && Math.abs(p - journeyLastP) < 0.0002) return;
+    journeyLastP = p;
+    const { ys, steps, legs } = journeyData;
+    const u = stRange(p, 0.04, 0.94) * legs.length;
+    const active = stClamp(Math.floor(u), 0, legs.length - 1);
+    const rider = $('st-rider');
+
+    legs.forEach((path, i) => {
+      const k = stEase(stClamp(u - i));
+      path.style.strokeDashoffset = String(1 - k);
+      if (i === active && rider && path.getTotalLength) {
+        const len = path.getTotalLength();
+        if (len > 0) {
+          const pt = path.getPointAtLength(len * k);
+          rider.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        }
+      }
+    });
+
+    const fIdx = stClamp(stRange(p, 0.04, 0.94) * (ys.length - 1), 0, ys.length - 1);
+    const row = ys[Math.round(fIdx)] || ys[0];
+    const ageEl = $('st-age'), incEl = $('st-inc'), badEl = $('st-bad');
+    if (ageEl) ageEl.textContent = String(row.age);
+    if (incEl) incEl.textContent = `${gbp(Math.round((row.income?.likely || 0) / 100) * 100)}/yr`;
+    if (badEl) badEl.textContent = `${gbp(Math.round((row.income?.prudent || 0) / 100) * 100)}/yr`;
+
+    if (active !== journeyCurStep) {
+      journeyCurStep = active;
+      const tEl = $('st-step-t'), bEl = $('st-step-b');
+      if (tEl) tEl.textContent = steps[active].title;
+      if (bEl) bEl.textContent = steps[active].body;
+      document.querySelectorAll('[data-st-bar]').forEach((bar) => {
+        bar.classList.toggle('is-on', Number(bar.dataset.stBar) <= active);
+      });
+    }
+  }
+
+  function startScrollEngine() {
+    const stage = $('sec-journey');
+    if (!stage || PP.reduced) return;
+    const loop = () => {
+      if (journeyData && !stage.closest('[hidden]')) {
+        const rect = stage.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        if (rect.bottom >= 0 && rect.top <= vh) {
+          const p = stClamp(-rect.top / Math.max(1, rect.height - vh));
+          renderJourneyFrame(p, false);
+        }
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  function watchReveals() {
+    document.querySelectorAll('main .panel:not([data-reveal])').forEach((el, idx) => {
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--i', String(idx % 4));
+    });
+    const targets = () => document.querySelectorAll('[data-reveal]:not(.is-in)');
+    if (!('IntersectionObserver' in window) || PP.reduced) {
+      targets().forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const observeAll = () => targets().forEach((el) => io.observe(el));
+    observeAll();
+    new MutationObserver(observeAll).observe(document.body, { childList: true, subtree: true });
+    // Safety fallback per Scrolltide patterns/reveals.md so nothing is ever stuck hidden
+    setTimeout(() => targets().forEach((el) => el.classList.add('is-in')), 2000);
+  }
+
+  function fitWordmark(el) {
+    if (!el || !el.parentElement) return;
+    const parent = el.parentElement;
+    const PROBE = 100;
+    const fit = () => {
+      el.style.fontSize = `${PROBE}px`;
+      const cs = getComputedStyle(parent);
+      const avail = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const nat = el.offsetWidth;
+      if (nat > 0 && avail > 0) el.style.fontSize = `${(PROBE * avail) / nat}px`;
+    };
+    fit();
+    document.fonts?.ready?.then(fit);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(parent);
+  }
+
   openTab(['annuities', 'inflation', 'longevity', 'all', 'method'].includes(state.tab) ? state.tab : 'annuities');
   renderMarket();
   renderPickers();
@@ -1082,5 +1277,8 @@
   toolFromHash();
   window.syncRail();
   run();
+  startScrollEngine();
+  watchReveals();
+  fitWordmark($('st-wordmark'));
   PP.reveal();
 })();
