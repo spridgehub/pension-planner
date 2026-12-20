@@ -1,7 +1,7 @@
 {
-  "fetched": "2026-12-20T21:30:39.517Z",
-  "researchAsOf": "2026-12-13",
-  "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; CH/NZ/SE/NO updated from mid-December 2026 market snapshots.",
+  "fetched": "2026-12-20T22:15:38.567Z",
+  "researchAsOf": "2026-12-20",
+  "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; policy rates updated through the 16 to 18 December 2026 central bank meetings (BoE hold 5-4, ECB +25bp, BoJ +25bp, Riksbank hold, Norges Bank hold).",
   "markets": [
     {
       "id": "us",
@@ -90,41 +90,41 @@
       "policy": {
         "rate": 4,
         "display": "4.00%",
-        "lastMove": "+25bp",
-        "lastDate": "2026-11-05",
+        "lastMove": "Hold (5-4)",
+        "lastDate": "2026-12-17",
         "cpi": 3.6,
-        "bias": "Hiking",
-        "nextMeeting": "2026-12-17",
-        "priced12mBps": 70,
-        "terminalRate": 4.7,
+        "bias": "On hold / hawkish",
+        "nextMeeting": "2027-02-04",
+        "priced12mBps": 50,
+        "terminalRate": 4.5,
         "meetings": [
           {
-            "date": "2026-12-17",
-            "impliedRate": 4.2,
-            "moveBps": 20,
-            "prob": "~78% chance of +25bp to 4.25%"
-          },
-          {
             "date": "2027-02-04",
-            "impliedRate": 4.4,
-            "moveBps": 20,
-            "prob": "~80% chance of further +25bp"
+            "impliedRate": 4.18,
+            "moveBps": 18,
+            "prob": "~70% chance of +25bp after 5-4 Dec hold"
           },
           {
             "date": "2027-03-18",
-            "impliedRate": 4.55,
+            "impliedRate": 4.33,
             "moveBps": 15,
-            "prob": "~60% chance of +25bp"
+            "prob": "~60% chance of follow-up +25bp"
           },
           {
             "date": "2027-05-06",
-            "impliedRate": 4.68,
-            "moveBps": 13,
-            "prob": "Approaching 4.70% peak"
+            "impliedRate": 4.45,
+            "moveBps": 12,
+            "prob": "Approaching 4.50% peak"
+          },
+          {
+            "date": "2027-06-17",
+            "impliedRate": 4.5,
+            "moveBps": 5,
+            "prob": "Hold near 4.50% terminal"
           }
         ],
-        "hawkishRisk": "Persistent UK services inflation (CPI at 3.6%) and wage growth keep the MPC hiking into spring 2027 while heavy gilt issuance keeps 10Y to 30Y yields elevated.",
-        "dovishRisk": "With ~70bp of tightening already priced, any surprise deceleration in UK growth or unemployment could spark a sharp front-end gilt rally."
+        "hawkishRisk": "Four MPC members already voted to hike on 17 December and the Committee warned a February increase is possible if UK CPI (3.6%) and wage pressures persist.",
+        "dovishRisk": "Governor Bailey cast the deciding vote to hold as lower global energy prices trimmed the mid-2027 inflation peak; softer UK growth could keep Bank Rate pinned at 4.00%."
       },
       "yields": {
         "asOf": "2026-12-16",
@@ -165,27 +165,21 @@
       "cb": "European Central Bank",
       "cbShort": "ECB",
       "policy": {
-        "rate": 2.5,
-        "display": "2.50%",
+        "rate": 2.75,
+        "display": "2.75%",
         "lastMove": "+25bp",
-        "lastDate": "2026-09-16",
-        "cpi": 2.8,
+        "lastDate": "2026-12-17",
+        "cpi": 3.7,
         "bias": "Hiking",
-        "nextMeeting": "2026-12-17",
-        "priced12mBps": 48,
+        "nextMeeting": "2027-02-04",
+        "priced12mBps": 25,
         "terminalRate": 3,
         "meetings": [
-          {
-            "date": "2026-12-17",
-            "impliedRate": 2.75,
-            "moveBps": 25,
-            "prob": "~99% priced for +25bp to 2.75%"
-          },
           {
             "date": "2027-02-04",
             "impliedRate": 2.88,
             "moveBps": 13,
-            "prob": "~50% chance of another +25bp"
+            "prob": "~50% chance of follow-up +25bp"
           },
           {
             "date": "2027-03-18",
@@ -198,10 +192,16 @@
             "impliedRate": 3,
             "moveBps": 2,
             "prob": "Hold at 3.00%"
+          },
+          {
+            "date": "2027-06-10",
+            "impliedRate": 3,
+            "moveBps": 0,
+            "prob": "Plateau at 3.00%"
           }
         ],
-        "hawkishRisk": "Energy pass-through into core Eurozone prices could push the ECB past 3.00% despite sluggish industrial activity, keeping 2s10s flat.",
-        "dovishRisk": "German and French growth stagnation leaves the ECB vulnerable to pausing right after December's almost fully priced hike."
+        "hawkishRisk": "After three 2026 hikes with headline inflation at 3.7%, further energy pass-through into core Eurozone prices could push the ECB past 3.00%.",
+        "dovishRisk": "German and French industrial stagnation leaves the ECB room to pause at 2.75% now that December's hike is delivered."
       },
       "yields": {
         "asOf": "2026-12-17",
@@ -242,27 +242,21 @@
       "cb": "Bank of Japan",
       "cbShort": "BoJ",
       "policy": {
-        "rate": 1.25,
-        "display": "1.25%",
+        "rate": 1.5,
+        "display": "1.50%",
         "lastMove": "+25bp",
-        "lastDate": "2026-07-31",
+        "lastDate": "2026-12-18",
         "cpi": 2.9,
         "bias": "Hiking",
-        "nextMeeting": "2026-12-18",
-        "priced12mBps": 50,
+        "nextMeeting": "2027-01-22",
+        "priced12mBps": 25,
         "terminalRate": 1.75,
         "meetings": [
-          {
-            "date": "2026-12-18",
-            "impliedRate": 1.5,
-            "moveBps": 25,
-            "prob": "~97% priced for +25bp to 1.50%"
-          },
           {
             "date": "2027-01-22",
             "impliedRate": 1.53,
             "moveBps": 3,
-            "prob": "Likely hold after Dec hike"
+            "prob": "Likely hold after 7-2 Dec hike to 1.50%"
           },
           {
             "date": "2027-03-19",
@@ -275,6 +269,12 @@
             "impliedRate": 1.75,
             "moveBps": 10,
             "prob": "Priced toward 1.75% neutral"
+          },
+          {
+            "date": "2027-06-18",
+            "impliedRate": 1.75,
+            "moveBps": 0,
+            "prob": "Hold at 1.75%"
           }
         ],
         "hawkishRisk": "Strong spring wage settlements and yen weakness could force the BoJ above 1.75%, accelerating ultra-long JGB bear steepening and global bond spillovers.",
@@ -629,37 +629,37 @@
       "policy": {
         "rate": 2,
         "display": "2.00%",
-        "lastMove": "+25bp",
-        "lastDate": "2026-11-05",
+        "lastMove": "Hold",
+        "lastDate": "2026-12-16",
         "cpi": 2.4,
-        "bias": "Near peak",
-        "nextMeeting": "2026-12-16",
-        "priced12mBps": 20,
-        "terminalRate": 2.25,
+        "bias": "On hold",
+        "nextMeeting": "2027-02-03",
+        "priced12mBps": 10,
+        "terminalRate": 2.1,
         "meetings": [
           {
-            "date": "2026-12-16",
-            "impliedRate": 2.1,
-            "moveBps": 10,
-            "prob": "~40% chance of +25bp, else hold"
-          },
-          {
             "date": "2027-02-03",
-            "impliedRate": 2.2,
-            "moveBps": 10,
-            "prob": "Gradual move toward 2.25%"
+            "impliedRate": 2.05,
+            "moveBps": 5,
+            "prob": "Likely hold after dovish Dec pause"
           },
           {
             "date": "2027-03-24",
-            "impliedRate": 2.22,
-            "moveBps": 2,
-            "prob": "Hold at terminal"
+            "impliedRate": 2.1,
+            "moveBps": 5,
+            "prob": "Small risk of +25bp if SEK weakens"
           },
           {
             "date": "2027-05-05",
-            "impliedRate": 2.2,
-            "moveBps": -2,
+            "impliedRate": 2.1,
+            "moveBps": 0,
             "prob": "Steady"
+          },
+          {
+            "date": "2027-06-23",
+            "impliedRate": 2.1,
+            "moveBps": 0,
+            "prob": "Plateau"
           }
         ],
         "hawkishRisk": "A weaker SEK or an ECB move beyond 3.00% could compel the Riksbank to match with an extra 25bp in early 2027.",
@@ -707,36 +707,36 @@
         "rate": 4.5,
         "display": "4.50%",
         "lastMove": "Hold",
-        "lastDate": "2026-11-05",
+        "lastDate": "2026-12-17",
         "cpi": 3.2,
         "bias": "On hold / hawkish",
-        "nextMeeting": "2026-12-17",
-        "priced12mBps": -20,
-        "terminalRate": 4.3,
+        "nextMeeting": "2027-01-21",
+        "priced12mBps": 10,
+        "terminalRate": 4.6,
         "meetings": [
           {
-            "date": "2026-12-17",
-            "impliedRate": 4.5,
-            "moveBps": 0,
-            "prob": "~92% priced for hold at 4.50%"
-          },
-          {
             "date": "2027-01-21",
-            "impliedRate": 4.5,
-            "moveBps": 0,
-            "prob": "Extended plateau"
+            "impliedRate": 4.55,
+            "moveBps": 5,
+            "prob": "Hold bias; hike possible in 2027"
           },
           {
             "date": "2027-03-25",
-            "impliedRate": 4.43,
-            "moveBps": -7,
-            "prob": "~30% chance of first -25bp cut"
+            "impliedRate": 4.6,
+            "moveBps": 5,
+            "prob": "~40% risk of +25bp if core CPI stays hot"
           },
           {
             "date": "2027-06-17",
-            "impliedRate": 4.3,
-            "moveBps": -13,
-            "prob": "Slow easing priced into H2 2027"
+            "impliedRate": 4.55,
+            "moveBps": -5,
+            "prob": "Restrictive plateau"
+          },
+          {
+            "date": "2027-08-19",
+            "impliedRate": 4.45,
+            "moveBps": -10,
+            "prob": "Gradual easing only if inflation cools"
           }
         ],
         "hawkishRisk": "Falling Brent crude risks weakening NOK, which would keep imported inflation sticky and delay any 2027 easing.",

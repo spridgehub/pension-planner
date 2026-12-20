@@ -227,6 +227,18 @@ for (const [id, fn] of Object.entries(fetchers)) {
   }
 }
 
+// Roll off any past meeting dates so a completed central bank meeting never stays as nextMeeting.
+const todayUtc = new Date().toISOString().slice(0, 10);
+for (const m of data.markets) {
+  if (Array.isArray(m.policy?.meetings)) {
+    const upcoming = m.policy.meetings.filter((x) => x.date >= todayUtc);
+    if (upcoming.length) {
+      m.policy.meetings = upcoming;
+      m.policy.nextMeeting = upcoming[0].date;
+    }
+  }
+}
+
 data.fetched = new Date().toISOString();
 data.stale = stale;
 writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
