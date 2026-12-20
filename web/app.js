@@ -986,7 +986,7 @@
     const btn = $('v22-theme');
     if (btn) {
       btn.innerHTML = `${t === 'dark' ? SUN_SVG : MOON_SVG}<span class="v22-lbl">Theme</span>`;
-      btn.dataset.tip = t === 'dark' ? 'Switch to sterling stone' : 'Switch to dark ink';
+      btn.dataset.tip = t === 'dark' ? 'Switch to glacier steel' : 'Switch to night slate';
     }
   }
   try { applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'); } catch { applyTheme('light'); }
