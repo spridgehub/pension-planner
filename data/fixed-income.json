@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T09:20:37.976Z",
+  "fetched": "2026-12-21T11:20:47.197Z",
   "researchAsOf": "2026-12-20",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; policy rates updated through the 16 to 18 December 2026 central bank meetings (BoE hold 5-4, ECB +25bp, BoJ +25bp, Riksbank hold, Norges Bank hold).",
   "markets": [
@@ -127,33 +127,33 @@
         "dovishRisk": "Governor Bailey cast the deciding vote to hold as lower global energy prices trimmed the mid-2027 inflation peak; softer UK growth could keep Bank Rate pinned at 4.00%."
       },
       "yields": {
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-17",
         "source": "Bank of England IADB & Tradeweb",
         "live": true,
         "longTenor": 30,
         "now": {
           "y2": 4.67,
-          "y5": 4.58,
-          "y10": 4.97,
-          "y30": 5.55
+          "y5": 4.65,
+          "y10": 5.04,
+          "y30": 5.61
         },
         "d1w": {
           "y2": 3,
-          "y5": -21,
-          "y10": -14,
-          "y30": -6
+          "y5": -12,
+          "y10": -5,
+          "y30": 2
         },
         "d1m": {
           "y2": 14,
-          "y5": -43,
-          "y10": -40,
-          "y30": -31
+          "y5": -27,
+          "y10": -25,
+          "y30": -17
         },
         "d3m": {
           "y2": 18,
-          "y5": -31,
-          "y10": -32,
-          "y30": -24
+          "y5": -13,
+          "y10": -15,
+          "y30": -13
         }
       }
     },
@@ -774,5 +774,7 @@
       }
     }
   ],
-  "stale": []
+  "stale": [
+    "de"
+  ]
 }
