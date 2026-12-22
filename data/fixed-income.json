@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T21:30:56.650Z",
+  "fetched": "2026-12-22T06:20:45.690Z",
   "researchAsOf": "2026-12-20",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; policy rates updated through the 16 to 18 December 2026 central bank meetings (BoE hold 5-4, ECB +25bp, BoJ +25bp, Riksbank hold, Norges Bank hold).",
   "markets": [
@@ -281,33 +281,33 @@
         "dovishRisk": "A sharp JPY rally during global risk-off or weak domestic consumption could slow BoJ hikes after December."
       },
       "yields": {
-        "asOf": "2026-12-18",
+        "asOf": "2026-12-21",
         "source": "Japan Ministry of Finance JGB Curve",
         "live": true,
         "longTenor": 30,
         "now": {
           "y2": 1.87,
-          "y5": 2.16,
-          "y10": 2.73,
-          "y30": 3.95
+          "y5": 2.15,
+          "y10": 2.74,
+          "y30": 3.98
         },
         "d1w": {
-          "y2": 7,
-          "y5": 14,
+          "y2": 8,
+          "y5": 12,
           "y10": 15,
-          "y30": 6
+          "y30": 9
         },
         "d1m": {
-          "y2": 0,
-          "y5": -11,
-          "y10": -18,
-          "y30": -13
+          "y2": 2,
+          "y5": -9,
+          "y10": -13,
+          "y30": -5
         },
         "d3m": {
-          "y2": 3,
-          "y5": -14,
-          "y10": -25,
-          "y30": -9
+          "y2": 1,
+          "y5": -19,
+          "y10": -28,
+          "y30": -13
         }
       }
     },

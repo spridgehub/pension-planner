@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-21T20:31",
+ "asOf": "2026-12-21T23:15",
  "source": "giltcalculator.co.uk/gilts (indicative clean mid prices; not executable)",
  "gilts": [
   {
@@ -24,7 +24,7 @@
    "coupon": 0.0125,
    "maturity": "2027-07-22",
    "price": 98.37,
-   "quotedYield": 0.040999999999999995
+   "quotedYield": 0.041100000000000005
   },
   {
    "ticker": "TR27",
@@ -40,7 +40,7 @@
    "coupon": 0.00125,
    "maturity": "2028-01-31",
    "price": 96.06,
-   "quotedYield": 0.0379
+   "quotedYield": 0.038
   },
   {
    "ticker": "TE28",
@@ -64,7 +64,7 @@
    "coupon": 0.01625,
    "maturity": "2028-10-22",
    "price": 94.96,
-   "quotedYield": 0.0452
+   "quotedYield": 0.0453
   },
   {
    "ticker": "TR28",
@@ -104,7 +104,7 @@
    "coupon": 0.00875,
    "maturity": "2029-10-22",
    "price": 90.4,
-   "quotedYield": 0.0452
+   "quotedYield": 0.0453
   },
   {
    "ticker": "T30",
@@ -308,7 +308,7 @@
    "coupon": 0.0425,
    "maturity": "2040-12-07",
    "price": 89.87,
-   "quotedYield": 0.0528
+   "quotedYield": 0.0529
   },
   {
    "ticker": "T41F",
@@ -427,7 +427,7 @@
    "name": "Treasury 1.5% 2053",
    "coupon": 0.015,
    "maturity": "2053-07-31",
-   "price": 43.52,
+   "price": 43.51,
    "quotedYield": 0.056100000000000004
   },
   {
@@ -451,7 +451,7 @@
    "name": "Treasury 1.625% 2054",
    "coupon": 0.01625,
    "maturity": "2054-10-22",
-   "price": 44.46,
+   "price": 44.45,
    "quotedYield": 0.0558
   },
   {
@@ -580,8 +580,8 @@
    "name": "Treasury Index-Linked 0.125% 2036",
    "coupon": 0.00125,
    "maturity": "2036-11-22",
-   "price": 84.4,
-   "realYield": 0.018500000000000003
+   "price": 84.39,
+   "realYield": 0.018600000000000002
   },
   {
    "ticker": "TR37",
@@ -636,7 +636,7 @@
    "name": "Treasury Index-Linked 0.75% 2047",
    "coupon": 0.0075,
    "maturity": "2047-11-22",
-   "price": 73.24,
+   "price": 73.25,
    "realYield": 0.023799999999999998
   },
   {
@@ -684,7 +684,7 @@
    "name": "Treasury Index-Linked 0.125% 2056",
    "coupon": 0.00125,
    "maturity": "2056-11-22",
-   "price": 52.75,
+   "price": 52.76,
    "realYield": 0.0233
   },
   {
@@ -708,7 +708,7 @@
    "name": "Treasury Index-Linked 0.125% 2065",
    "coupon": 0.00125,
    "maturity": "2065-11-22",
-   "price": 47.48,
+   "price": 47.49,
    "realYield": 0.021099999999999997
   },
   {
