@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-22T18:20:43.473Z",
+  "fetched": "2026-12-23T15:20:49.317Z",
   "researchAsOf": "2026-12-20",
   "notes": "G10 central bank policy rates, market-implied upcoming meeting paths, and sovereign yield curves (2Y, 5Y, 10Y, 30Y). Live daily yields refreshed from US Treasury, Bank of England, ECB, Japan MoF, Bank of Canada, and RBA; policy rates updated through the 16 to 18 December 2026 central bank meetings (BoE hold 5-4, ECB +25bp, BoJ +25bp, Riksbank hold, Norges Bank hold).",
   "markets": [
@@ -50,33 +50,33 @@
         "dovishRisk": "A sharp equity wealth-effect hit from the AI unwind or softer payrolls could halt tightening after January, triggering a violent bull steepening led by 2Y Treasuries."
       },
       "yields": {
-        "asOf": "2026-12-21",
+        "asOf": "2026-12-22",
         "source": "US Treasury Daily Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 4.86,
+          "y2": 4.85,
           "y5": 4.86,
           "y10": 5.02,
           "y30": 5.41
         },
         "d1w": {
-          "y2": 14,
-          "y5": 16,
-          "y10": 16,
+          "y2": 18,
+          "y5": 20,
+          "y10": 18,
           "y30": 17
         },
         "d1m": {
-          "y2": 10,
-          "y5": 0,
-          "y10": -2,
-          "y30": 1
+          "y2": 22,
+          "y5": 15,
+          "y10": 10,
+          "y30": 10
         },
         "d3m": {
-          "y2": 10,
-          "y5": 0,
-          "y10": 1,
-          "y30": 7
+          "y2": 9,
+          "y5": 3,
+          "y10": 6,
+          "y30": 12
         }
       }
     },
@@ -204,33 +204,33 @@
         "dovishRisk": "German and French industrial stagnation leaves the ECB room to pause at 2.75% now that December's hike is delivered."
       },
       "yields": {
-        "asOf": "2026-12-17",
+        "asOf": "2026-12-22",
         "source": "ECB Euro Area AAA Yield Curve",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 2.97,
-          "y5": 2.96,
-          "y10": 3.21,
-          "y30": 3.6
+          "y2": 3,
+          "y5": 3.02,
+          "y10": 3.28,
+          "y30": 3.67
         },
         "d1w": {
-          "y2": -1,
-          "y5": -1,
-          "y10": 1,
-          "y30": 3
+          "y2": 8,
+          "y5": 11,
+          "y10": 12,
+          "y30": 10
         },
         "d1m": {
-          "y2": -12,
-          "y5": -19,
-          "y10": -20,
-          "y30": -7
+          "y2": -3,
+          "y5": -6,
+          "y10": -4,
+          "y30": 5
         },
         "d3m": {
-          "y2": -18,
-          "y5": -27,
-          "y10": -26,
-          "y30": -12
+          "y2": -23,
+          "y5": -32,
+          "y10": -29,
+          "y30": -8
         }
       }
     },
@@ -281,33 +281,33 @@
         "dovishRisk": "A sharp JPY rally during global risk-off or weak domestic consumption could slow BoJ hikes after December."
       },
       "yields": {
-        "asOf": "2026-12-21",
+        "asOf": "2026-12-22",
         "source": "Japan Ministry of Finance JGB Curve",
         "live": true,
         "longTenor": 30,
         "now": {
           "y2": 1.87,
-          "y5": 2.15,
-          "y10": 2.74,
-          "y30": 3.98
+          "y5": 2.14,
+          "y10": 2.75,
+          "y30": 4
         },
         "d1w": {
-          "y2": 8,
-          "y5": 12,
-          "y10": 15,
-          "y30": 9
+          "y2": 6,
+          "y5": 9,
+          "y10": 13,
+          "y30": 12
         },
         "d1m": {
-          "y2": 2,
-          "y5": -9,
-          "y10": -13,
-          "y30": -5
+          "y2": 5,
+          "y5": -5,
+          "y10": -8,
+          "y30": -2
         },
         "d3m": {
-          "y2": 1,
-          "y5": -19,
-          "y10": -28,
-          "y30": -13
+          "y2": 2,
+          "y5": -17,
+          "y10": -24,
+          "y30": -8
         }
       }
     },
@@ -358,33 +358,33 @@
         "dovishRisk": "Falling oil prices and mortgage-renewal pressure could cool housing quickly, capping rates near 2.75 to 3.00%."
       },
       "yields": {
-        "asOf": "2026-12-21",
+        "asOf": "2026-12-22",
         "source": "Bank of Canada Valet",
         "live": true,
         "longTenor": 30,
         "now": {
-          "y2": 3.29,
-          "y5": 3.44,
-          "y10": 3.74,
+          "y2": 3.28,
+          "y5": 3.43,
+          "y10": 3.73,
           "y30": 4.17
         },
         "d1w": {
           "y2": 15,
           "y5": 18,
-          "y10": 19,
-          "y30": 18
+          "y10": 17,
+          "y30": 17
         },
         "d1m": {
-          "y2": 10,
-          "y5": 3,
+          "y2": 7,
+          "y5": 2,
           "y10": 5,
-          "y30": 12
+          "y30": 14
         },
         "d3m": {
-          "y2": -3,
-          "y5": -15,
-          "y10": -13,
-          "y30": -2
+          "y2": -1,
+          "y5": -14,
+          "y10": -11,
+          "y30": 1
         }
       }
     },
